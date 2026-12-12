@@ -96,7 +96,8 @@ return view.extend({
 		var parts = [E('div', { 'class': 'cbi-section' }, [E('h3', {}, _('Modem')), summary(s)])];
 		if (s.dsl_state)
 			parts.push(E('p', {}, [E('strong', {}, _('DSL line state') + ': '), T(s.dsl_state)]));
-		arr(s.dsl_groups).forEach(function(g) { parts.push(group(g)); });
+		// Without a DSL driver some groups come back with no rows: skip them.
+		arr(s.dsl_groups).forEach(function(g) { if (arr(g.rows).length) parts.push(group(g)); });
 		return E('div', {}, parts);
 	},
 
