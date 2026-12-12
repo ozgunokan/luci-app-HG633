@@ -17,7 +17,9 @@ for p in sorted((pkg / 'root/usr/share/luci/menu.d').glob('*.json')):
     for v in json.loads(p.read_text()).values(): add(v.get('title'))
 for line in (root / 'tools/dsl-labels.txt').read_text(encoding='utf-8').splitlines(): add(line.strip())
 # error strings from the backend
-for s in re.findall(r"(?:json_error|REASON=)\s*['\"]([^'\"$]+)['\"]", (pkg / 'root/usr/sbin/hg633-companion').read_text()): add(s)
+for s in re.findall(r"(?:json_error|REASON=|save_check \w+|job FAILED)\s*['\"]([^'\"$]+)['\"]", (pkg / 'root/usr/sbin/hg633-companion').read_text()): add(s)
+# messages the modem API sends back in English (tools/modem-messages.txt)
+for line in (root / 'tools/modem-messages.txt').read_text(encoding='utf-8').splitlines(): add(line.strip())
 tr = json.loads((root / 'tools/tr.json').read_text(encoding='utf-8'))
 port = {}
 if '--hg633' in sys.argv:

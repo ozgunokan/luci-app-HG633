@@ -3,13 +3,13 @@
 		"description": "Grant access to the HG633 modem companion",
 		"read": {
 			"ubus": {
-				"luci.hg633": [ "status" ]
+				"luci.hg633": [ "status", "snr_status", "events", "update_status" ]
 			},
 			"uci": [ "hg633" ]
 		},
 		"write": {
 			"ubus": {
-				"luci.hg633": [ "sync" ]
+				"luci.hg633": [ "sync", "snr_set", "reboot", "dslreset", "update_check", "update_install" ]
 			},
 			"uci": [ "hg633", "network", "dhcp", "firewall" ]
 		}

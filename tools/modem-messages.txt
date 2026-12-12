@@ -1,0 +1,16 @@
+No newer firmware is available for this router.
+Firmware channel signature verification failed
+Could not download channel.json from the companion router
+No firmware package for the running kernel
+Firmware package size mismatch
+Another firmware update is pending
+Another network/update operation is running
+Maintenance bootstrap must be installed before kernel firmware updates
+The DSL WAN is not enabled
+Another network update is in progress
+Another settings or update operation is running. Try again after it finishes.
+Active VDSL PPPoE or DSL bridge profile required
+An SNR change is already running
+SNR change: DSL sync timeout
+Stop the field test before changing SNR
+The companion must use IPv4

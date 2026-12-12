@@ -6,6 +6,24 @@
 'require rpc';
 
 var callStatus = rpc.declare({ object: 'luci.hg633', method: 'status' });
+var callSnrStatus = rpc.declare({ object: 'luci.hg633', method: 'snr_status' });
+var callSnrSet = rpc.declare({ object: 'luci.hg633', method: 'snr_set', params: [ 'target' ] });
+
+function snrText(v) { return (v === '0' || v === 0) ? _('Auto') : (v != null && v !== '' && v !== 'Unavailable' ? v + ' dB' : _('Unavailable')); }
+
+// Follow a queued SNR change until the modem reports the result (the line
+// retrains, up to about two minutes).
+function followSnr(n) {
+	return new Promise(function(resolve) { window.setTimeout(resolve, 5000); }).then(callSnrStatus).then(function(r) {
+		var st = r && r.state;
+		if (st === 'COMMITTED')
+			return ui.addNotification(null, E('p', {}, _('SNR target applied: %s.').format(snrText(r.saved))), 'info');
+		if (st && st !== 'QUEUED' && st !== 'APPLYING')
+			return ui.addNotification(null, E('p', {}, _('The SNR target was not applied: %s').format(r.job_error ? _(r.job_error) : st)), 'warning');
+		if (n > 0) return followSnr(n - 1);
+		ui.addNotification(null, E('p', {}, _('The modem is still applying the SNR target. Check the status page later.')), 'info');
+	}).catch(function() { if (n > 0) return followSnr(n - 1); });
+}
 
 function list(v) { return Array.isArray(v) ? v.slice() : (v ? String(v).split(/\s+/).filter(Boolean) : []); }
 
@@ -101,11 +119,11 @@ function apply(p, vid, ip) {
 
 return view.extend({
 	load: function() {
-		return uci.load(['hg633', 'network', 'dhcp', 'firewall']);
+		return Promise.all([uci.load(['hg633', 'network', 'dhcp', 'firewall']), callStatus().catch(function() { return null; })]);
 	},
 
-	render: function() {
-		var m, s, o;
+	render: function(data) {
+		var m, s, o, st = data[1], api2 = st && !st.error && +st.api >= 2;
 
 		m = new form.Map('hg633', _('HG633 Modem'),
 			_('Connects this router to a Huawei HG633 running the HG633 OpenWrt port (r35 or later). In DSL bridge mode the modem has no Internet of its own: this router shows its DSL status and keeps its clock in sync through the management VLAN.'));
@@ -130,6 +148,10 @@ return view.extend({
 		o.default = '15';
 		o.depends('timesync', '1');
 
+		o = s.option(form.Flag, 'update_check', _('Check for firmware updates'), _('Once a day this router looks for a newer HG633 firmware on GitHub and shows it on the status page. Nothing is installed without your confirmation (HG633 r36 or later).'));
+		o.default = '1';
+		o.rmempty = false;
+
 		o = s.option(form.Button, '_test', _('Connection test'));
 		o.inputtitle = _('Test');
 		o.inputstyle = 'action';
@@ -138,6 +160,30 @@ return view.extend({
 				ui.addNotification(null, E('p', {}, r && !r.error ? _('Connected to the modem (%s).').format(r.release || r.hostname || '?') : (r && r.error ? _(r.error) : _('No answer from the modem'))), r && !r.error ? 'info' : 'warning');
 			});
 		};
+
+		if (api2 && st.wan && st.wan.uplink === 'dsl') {
+			s = m.section(form.NamedSection, 'main', 'hg633', _('DSL training target (SNR)'),
+				_('Target noise margin the modem trains the DSL line with. A higher value gives a more stable line at a lower speed. Applying it retrains the line at once: the Internet connection is down for one to two minutes.'));
+
+			o = s.option(form.ListValue, '_snr', _('SNR target'), _('Saved on the modem: %s').format(snrText(st.snr_target)));
+			o.value('0', _('Auto'));
+			for (var i = 1; i <= 45; i++) o.value(String(i), i + ' dB');
+			o.cfgvalue = function() { return String(st.snr_target || '0'); };
+			o.write = o.remove = function() {};
+
+			o = s.option(form.Button, '_snr_apply', _('Apply'));
+			o.inputtitle = _('Apply SNR target');
+			o.inputstyle = 'apply';
+			o.onclick = function(ev, section_id) {
+				var t = m.lookupOption('_snr', section_id)[0].formvalue(section_id);
+				return callSnrSet(t).then(function(r) {
+					if (r && r.error)
+						return ui.addNotification(null, E('p', {}, _(r.error)), 'warning');
+					ui.addNotification(null, E('p', {}, _('Applying SNR target %s; the DSL line retrains.').format(snrText(t))), 'info');
+					return followSnr(36);
+				});
+			};
+		}
 
 		s = m.section(form.NamedSection, 'main', 'hg633', _('Management VLAN setup'),
 			_('In DSL bridge mode untagged traffic on the modem\'s LAN4 goes to the DSL line. Enable the management VLAN in the modem\'s WAN settings, then create the matching VLAN interface here. Changes are applied with rollback: if this router becomes unreachable, they are reverted.'));

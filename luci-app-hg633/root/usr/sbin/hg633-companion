@@ -1,13 +1,28 @@
 #!/bin/sh
 # luci-app-hg633 backend: talks to the HG633 companion API
-# (GET /cgi-bin/luci/hg633api/{status,time}, access key as Basic auth).
-#   hg633-companion status   print the modem status JSON (or {"error":...})
-#   hg633-companion sync     send this router's clock once
-#   hg633-companion loop     send the clock every <interval> minutes
+# (GET /cgi-bin/luci/hg633api/<endpoint>, access key as Basic auth).
+#   hg633-companion status            modem status JSON (or {"error":...})
+#   hg633-companion sync              send this router's clock once
+#   hg633-companion snr [target]      SNR training target status / set (0 = Auto, 1-45)
+#   hg633-companion events            WAN/DSL event log of the modem
+#   hg633-companion reboot            restart the modem
+#   hg633-companion dslreset          resynchronize the DSL line
+#   hg633-companion update-check      look for newer HG633 firmware on GitHub
+#   hg633-companion update-status     last check and install job
+#   hg633-companion update-install    download and install it (background)
+#   hg633-companion loop              clock sync and daily update check
 
 . /lib/functions.sh
+. /usr/share/libubox/jshn.sh
 
-json_error() { printf '{"error":"%s"}\n' "$1"; }
+UPD=/tmp/hg633-update
+# HG633_UPDATE_RAW / HG633_UPDATE_REL: local mirrors for testing only; the
+# modem verifies the channel signature whatever the source.
+RAW=${HG633_UPDATE_RAW:-https://raw.githubusercontent.com/ozgunokan/HG633-Packages/main/firmware}
+REL=${HG633_UPDATE_REL:-https://github.com/ozgunokan/HG633-OpenWRT-Port/releases/download}
+PORT=8633
+
+json_error() { json_init; json_add_string error "$1"; json_dump; }
 
 load() {
 	config_load hg633
@@ -15,6 +30,7 @@ load() {
 	config_get KEY main key ''
 	config_get TIMESYNC main timesync 1
 	config_get INTERVAL main interval 15
+	config_get UPDATE_CHECK main update_check 1
 	case "$ADDRESS" in
 		''|*[!0-9A-Za-z.:-]*) ADDRESS= ;;
 	esac
@@ -28,22 +44,35 @@ load() {
 	[ "$INTERVAL" -ge 1 ] || INTERVAL=1
 }
 
+configured() {
+	load
+	[ -n "$ADDRESS" ] || { REASON='Set a valid modem address'; return 1; }
+	[ -n "$KEY" ] || { REASON='Enter the access key from the modem'; return 1; }
+}
+
 # get <endpoint> [query]; prints the body, returns non-zero on failure.
 # The key goes as the Basic auth password: the modem answers 401 and
 # uclient-fetch resends the GET with the credentials. (uclient-fetch sends
 # POST bodies chunked, which the modem's web server does not decode, and
-# does not resend a POST after 401.)
+# does not resend a POST after 401.) NEED=r36 marks endpoints added in
+# HG633 r36, for the 404 message.
 get() {
 	local err out
 	err=$(mktemp /tmp/hg633-companion.XXXXXX) || return 1
-	out=$(uclient-fetch -T 10 -O - --user=hg633 --password="$KEY" \
+	out=$(uclient-fetch -T 20 -O - --user=hg633 --password="$KEY" \
 		"http://$ADDRESS/cgi-bin/luci/hg633api/$1${2:+?$2}" 2>"$err")
 	local rc=$?
 	if [ $rc -ne 0 ]; then
 		if grep -q 'HTTP error 40[13]' "$err"; then
 			REASON='Access denied: check the access key (HG633 System > Administration > OpenWrt Companion)'
 		elif grep -q 'HTTP error 404' "$err"; then
-			REASON='The modem has no companion API (HG633 firmware r35 or later is required)'
+			if [ -n "$NEED" ]; then
+				REASON='This needs HG633 firmware r36 or later on the modem'
+			else
+				REASON='The modem has no companion API (HG633 firmware r35 or later is required)'
+			fi
+		elif grep -q 'HTTP error' "$err"; then
+			REASON='The modem reported an error'
 		else
 			REASON='The modem did not answer; check the address and the management VLAN'
 		fi
@@ -51,19 +80,25 @@ get() {
 		return 1
 	fi
 	rm -f "$err"
+	# The modem reports failures as {"error":...}.
+	REASON=$(printf '%s' "$out" | jsonfilter -e '@.error' 2>/dev/null)
+	[ -z "$REASON" ] || return 1
 	printf '%s\n' "$out"
 }
 
+# call <endpoint> [query]: print the answer or {"error":...}
+call() {
+	configured || { json_error "$REASON"; return 1; }
+	get "$@" || { json_error "$REASON"; return 1; }
+}
+
 status() {
-	load
-	[ -n "$ADDRESS" ] || { json_error 'Set a valid modem address'; return 0; }
-	[ -n "$KEY" ] || { json_error 'Enter the access key from the modem'; return 0; }
+	configured || { json_error "$REASON"; return 0; }
 	get status || json_error "$REASON"
 }
 
 sync_time() {
-	load
-	[ -n "$ADDRESS" ] && [ -n "$KEY" ] || { json_error 'Not configured'; return 1; }
+	configured || { json_error 'Not configured'; return 1; }
 	local now
 	now=$(date +%s)
 	# Never push an unset clock (before 2024) to the modem.
@@ -71,15 +106,241 @@ sync_time() {
 	get time "epoch=$now" || { json_error "$REASON"; return 1; }
 }
 
+snr() {
+	NEED=r36
+	if [ -n "$1" ]; then
+		case "$1" in
+			*[!0-9]*) json_error 'Select Auto (0) or an integer from 1 to 45'; return 1 ;;
+		esac
+		[ "$1" -le 45 ] || { json_error 'Select Auto (0) or an integer from 1 to 45'; return 1; }
+		call snr "target=$1"
+	else
+		call snr
+	fi
+}
+
+# --- firmware updates ---------------------------------------------------------
+# The modem has no Internet in DSL bridge mode. This router fetches the signed
+# channel from GitHub and the package from the release, serves them on port
+# 8633 to the modem only, and asks the modem to install. The modem checks the
+# channel signature, release, kernel, size and SHA256 itself.
+
+# Release number rNN from a release or package name.
+relnum() {
+	printf '%s\n' "$1" | sed -n -e 's/^.*-r\([0-9][0-9]*\)-.*$/\1/p' -e 't' -e 's/^.*-r\([0-9][0-9]*\)$/\1/p'
+}
+
+save_check() {
+	json_init
+	json_add_string state "$1"
+	[ -n "$2" ] && json_add_string error "$2"
+	json_add_int checked "$(date +%s)"
+	json_add_string installed "$C_INSTALLED"
+	json_add_string release "$C_RELEASE"
+	json_add_string tag "$C_TAG"
+	json_add_string notes "$C_NOTES"
+	json_add_string summary "$C_SUMMARY"
+	json_add_string package "$C_NAME"
+	json_add_int bytes "${C_BYTES:-0}"
+	json_add_string sha256 "$C_SHA"
+	mkdir -p "$UPD"
+	json_dump > "$UPD/check.new" && mv "$UPD/check.new" "$UPD/check.json"
+	cat "$UPD/check.json"
+}
+
+update_check() {
+	C_INSTALLED= C_RELEASE= C_TAG= C_NOTES= C_SUMMARY= C_NAME= C_BYTES= C_SHA=
+	configured || { save_check ERROR "$REASON"; return 1; }
+	local st api kernel i k n
+	st=$(get status) || { save_check ERROR "$REASON"; return 1; }
+	api=$(printf '%s' "$st" | jsonfilter -e '@.api' 2>/dev/null)
+	C_INSTALLED=$(printf '%s' "$st" | jsonfilter -e '@.release' 2>/dev/null)
+	kernel=$(printf '%s' "$st" | jsonfilter -e '@.kernel' 2>/dev/null)
+	[ "${api:-1}" -ge 2 ] && [ -n "$kernel" ] || {
+		save_check UNSUPPORTED 'Updates from this router need HG633 firmware r36 or later on the modem'
+		return 1
+	}
+	mkdir -p "$UPD"
+	rm -f "$UPD/channel.new" "$UPD/sig.new"
+	uclient-fetch -q -T 30 -O "$UPD/channel.new" "$RAW/channel.json" 2>/dev/null &&
+	uclient-fetch -q -T 30 -O "$UPD/sig.new" "$RAW/channel.sig" 2>/dev/null || {
+		rm -f "$UPD/channel.new" "$UPD/sig.new"
+		save_check ERROR 'Could not reach GitHub. Check the Internet connection of this router.'
+		return 1
+	}
+	mv "$UPD/channel.new" "$UPD/channel.json"
+	mv "$UPD/sig.new" "$UPD/channel.sig"
+	C_RELEASE=$(jsonfilter -i "$UPD/channel.json" -e '@.release')
+	C_TAG=$(jsonfilter -i "$UPD/channel.json" -e '@.tag')
+	C_NOTES=$(jsonfilter -i "$UPD/channel.json" -e '@.notes')
+	C_SUMMARY=$(jsonfilter -i "$UPD/channel.json" -e '@.summary')
+	[ -n "$(relnum "$C_RELEASE")" ] && [ -n "$C_TAG" ] || { save_check ERROR 'Invalid firmware channel'; return 1; }
+	# The package built for the kernel the modem runs.
+	i=0
+	while k=$(jsonfilter -i "$UPD/channel.json" -e "@.packages[$i].kernel" 2>/dev/null) && [ -n "$k" ]; do
+		if [ "$k" = "$kernel" ]; then
+			C_NAME=$(jsonfilter -i "$UPD/channel.json" -e "@.packages[$i].name")
+			C_BYTES=$(jsonfilter -i "$UPD/channel.json" -e "@.packages[$i].bytes")
+			C_SHA=$(jsonfilter -i "$UPD/channel.json" -e "@.packages[$i].sha256")
+			break
+		fi
+		i=$((i + 1))
+	done
+	n=$(relnum "$C_INSTALLED")
+	if [ "$(relnum "$C_RELEASE")" -le "${n:-0}" ]; then
+		save_check CURRENT
+	elif [ -z "$C_NAME" ]; then
+		save_check NO_PACKAGE 'No package of this release fits the kernel of the modem'
+	else
+		case "$C_NAME" in
+			*/*|.*|'') save_check ERROR 'Invalid firmware channel'; return 1 ;;
+		esac
+		save_check AVAILABLE
+	fi
+}
+
+job() {
+	json_init
+	json_add_string state "$1"
+	[ -n "$2" ] && json_add_string error "$2"
+	[ -n "$3" ] && json_add_string release "$3"
+	json_add_int time "$(date +%s)"
+	json_dump > "$UPD/job.new" && mv "$UPD/job.new" "$UPD/job.json"
+}
+
+update_status() {
+	local check='{}' j='{}'
+	[ -s "$UPD/check.json" ] && check=$(cat "$UPD/check.json")
+	[ -s "$UPD/job.json" ] && j=$(cat "$UPD/job.json")
+	# A job whose worker is gone without finishing.
+	if [ -d "$UPD/lock" ] && ! kill -0 "$(cat "$UPD/lock/pid" 2>/dev/null)" 2>/dev/null; then
+		rm -rf "$UPD/lock"
+		case "$(printf '%s' "$j" | jsonfilter -e '@.state' 2>/dev/null)" in
+			DONE|FAILED) ;;
+			*) job FAILED 'The update stopped unexpectedly'; j=$(cat "$UPD/job.json") ;;
+		esac
+	fi
+	printf '{"check":%s,"job":%s,"running":%s}\n' "$check" "$j" "$([ -d "$UPD/lock" ] && echo true || echo false)"
+}
+
+firewall_rule() {
+	if [ "$1" = add ]; then
+		uci -q batch <<-EOF
+			set firewall.hg633_update=rule
+			set firewall.hg633_update.name='HG633-companion-update'
+			set firewall.hg633_update.src='*'
+			set firewall.hg633_update.src_ip='$ADDRESS'
+			set firewall.hg633_update.proto='tcp'
+			set firewall.hg633_update.dest_port='$PORT'
+			set firewall.hg633_update.target='ACCEPT'
+			commit firewall
+		EOF
+	else
+		uci -q get firewall.hg633_update >/dev/null || return 0
+		uci -q delete firewall.hg633_update
+		uci -q commit firewall
+	fi
+	/etc/init.d/firewall reload >/dev/null 2>&1
+}
+
+update_run() {
+	local httpd= m st e r i size
+	echo $$ > "$UPD/lock/pid"
+	cleanup() {
+		[ -n "$httpd" ] && kill "$httpd" 2>/dev/null
+		firewall_rule delete
+		rm -rf "$UPD/www"
+		rm -rf "$UPD/lock"
+	}
+	job CHECKING
+	update_check >/dev/null
+	st=$(jsonfilter -i "$UPD/check.json" -e '@.state')
+	[ "$st" = AVAILABLE ] || {
+		job FAILED "$(jsonfilter -i "$UPD/check.json" -e '@.error' 2>/dev/null || echo 'No newer firmware is available')"
+		cleanup; return 1
+	}
+	eval "$(jsonfilter -i "$UPD/check.json" -e 'C_NAME=@.package' -e 'C_BYTES=@.bytes' -e 'C_SHA=@.sha256' -e 'C_TAG=@.tag' -e 'C_RELEASE=@.release')"
+	job DOWNLOADING '' "$C_RELEASE"
+	rm -rf "$UPD/www"; mkdir -p "$UPD/www"
+	cp "$UPD/channel.json" "$UPD/channel.sig" "$UPD/www/"
+	uclient-fetch -q -T 60 -O "$UPD/www/$C_NAME" "$REL/$C_TAG/$C_NAME" 2>/dev/null || {
+		job FAILED 'Could not download the firmware package from GitHub' "$C_RELEASE"; cleanup; return 1
+	}
+	size=$(wc -c < "$UPD/www/$C_NAME")
+	[ "$size" = "$C_BYTES" ] && [ "$(sha256sum "$UPD/www/$C_NAME" | cut -d' ' -f1)" = "$C_SHA" ] || {
+		job FAILED 'The downloaded package does not match the channel' "$C_RELEASE"; cleanup; return 1
+	}
+	job SENDING '' "$C_RELEASE"
+	firewall_rule add
+	uhttpd -f -p "0.0.0.0:$PORT" -h "$UPD/www" >/dev/null 2>&1 &
+	httpd=$!
+	sleep 1
+	NEED=r36
+	r=$(get update "action=install&port=$PORT") || { job FAILED "$REASON" "$C_RELEASE"; cleanup; return 1; }
+	# The modem fetches, verifies and stages the package, then installs it
+	# and restarts.
+	i=0
+	while [ $i -lt 200 ]; do
+		sleep 3; i=$((i + 1))
+		r=$(get update) || continue
+		m=$(printf '%s' "$r" | jsonfilter -e '@.job.state' 2>/dev/null)
+		case "$m" in
+			FAILED)
+				e=$(printf '%s' "$r" | jsonfilter -e '@.job.error' 2>/dev/null)
+				job FAILED "${e:-The modem could not install the update}" "$C_RELEASE"; cleanup; return 1 ;;
+			INSTALLING) break ;;
+		esac
+	done
+	cleanup
+	mkdir -p "$UPD/lock"; echo $$ > "$UPD/lock/pid"
+	[ "$m" = INSTALLING ] || { job FAILED 'The modem did not start the installation in time' "$C_RELEASE"; rm -rf "$UPD/lock"; return 1; }
+	job INSTALLING '' "$C_RELEASE"
+	# Wait until the modem is back with the new release (up to 15 minutes).
+	i=0
+	while [ $i -lt 90 ]; do
+		sleep 10; i=$((i + 1))
+		r=$(get status) || continue
+		[ "$(relnum "$(printf '%s' "$r" | jsonfilter -e '@.release')")" = "$(relnum "$C_RELEASE")" ] && {
+			job DONE '' "$C_RELEASE"; rm -rf "$UPD/lock"; update_check >/dev/null; return 0
+		}
+	done
+	job FAILED 'The modem did not come back with the new release; check it in its web interface' "$C_RELEASE"
+	rm -rf "$UPD/lock"
+	return 1
+}
+
+update_install() {
+	configured || { json_error "$REASON"; return 1; }
+	mkdir -p "$UPD"
+	mkdir "$UPD/lock" 2>/dev/null || { json_error 'An update is already running'; return 1; }
+	job STARTING
+	/usr/sbin/hg633-companion update-run >/dev/null 2>&1 </dev/null &
+	echo $! > "$UPD/lock/pid"
+	echo '{"started":true}'
+}
+
 case "$1" in
 	status) status ;;
 	sync) sync_time ;;
+	snr) snr "$2" ;;
+	events) NEED=r36; call events ;;
+	reboot) NEED=r36; call reboot ;;
+	dslreset) NEED=r36; call dslreset ;;
+	update-check) update_check ;;
+	update-status) update_status ;;
+	update-install) update_install ;;
+	update-run) update_run ;;
 	loop)
 		while :; do
 			load
 			[ "$TIMESYNC" = 1 ] && [ -n "$KEY" ] && sync_time >/dev/null 2>&1
+			# Daily firmware check (also the first round after start).
+			if [ "$UPDATE_CHECK" = 1 ] && [ -n "$KEY" ] && [ ! -d "$UPD/lock" ]; then
+				last=$(jsonfilter -i "$UPD/check.json" -e '@.checked' 2>/dev/null)
+				[ $(( $(date +%s) - ${last:-0} )) -ge 86400 ] && update_check >/dev/null 2>&1
+			fi
 			sleep $((INTERVAL * 60))
 		done
 		;;
-	*) echo "usage: $0 status|sync|loop" >&2; exit 2 ;;
+	*) echo "usage: $0 status|sync|snr [target]|events|reboot|dslreset|update-check|update-status|update-install|loop" >&2; exit 2 ;;
 esac

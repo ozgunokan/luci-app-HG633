@@ -15,7 +15,7 @@ DEPENDS = ['libc', 'luci-base', 'rpcd', 'uclient-fetch']
 LICENSE = 'GPL-2.0-only'
 URL = 'https://github.com/ozgunokan/luci-app-HG633'
 MAINTAINER = 'ozgunokan'
-SUMMARY = 'HG633 modem companion: DSL status, modem clock sync and management VLAN setup'
+SUMMARY = 'HG633 modem companion: DSL status and control, clock sync, firmware updates, management VLAN setup'
 DETAIL = 'for a Huawei HG633 running the HG633 OpenWrt port (r35 or later).'
 
 

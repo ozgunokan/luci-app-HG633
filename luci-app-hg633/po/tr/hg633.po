@@ -2,6 +2,21 @@ msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8"
 "Language: tr\n"
 
+msgid "Auto"
+msgstr "Otomatik"
+
+msgid "Unavailable"
+msgstr "Yok"
+
+msgid "SNR target applied: %s."
+msgstr "SNR hedefi uygulandı: %s."
+
+msgid "The SNR target was not applied: %s"
+msgstr "SNR hedefi uygulanamadı: %s"
+
+msgid "The modem is still applying the SNR target. Check the status page later."
+msgstr "Modem SNR hedefini hâlâ uyguluyor. Durum sayfasına daha sonra bakın."
+
 msgid "No WAN interface named \"wan\" was found."
 msgstr "\"wan\" adlı WAN arayüzü bulunamadı."
 
@@ -62,6 +77,12 @@ msgstr "Modem saatini kendisi NTP ile senkronlamadıysa bu yönlendiricinin saat
 msgid "Interval (minutes)"
 msgstr "Aralık (dakika)"
 
+msgid "Check for firmware updates"
+msgstr "Yazılım güncellemelerini denetle"
+
+msgid "Once a day this router looks for a newer HG633 firmware on GitHub and shows it on the status page. Nothing is installed without your confirmation (HG633 r36 or later)."
+msgstr "Bu yönlendirici günde bir kez GitHub'da daha yeni bir HG633 yazılımı arar ve durum sayfasında gösterir. Onayınız olmadan hiçbir şey kurulmaz (HG633 r36 veya sonrası)."
+
 msgid "Connection test"
 msgstr "Bağlantı testi"
 
@@ -73,6 +94,27 @@ msgstr "Modeme bağlanıldı (%s)."
 
 msgid "No answer from the modem"
 msgstr "Modemden yanıt yok"
+
+msgid "DSL training target (SNR)"
+msgstr "DSL eğitim hedefi (SNR)"
+
+msgid "Target noise margin the modem trains the DSL line with. A higher value gives a more stable line at a lower speed. Applying it retrains the line at once: the Internet connection is down for one to two minutes."
+msgstr "Modemin DSL hattını eğitirken hedeflediği gürültü payı. Yüksek değer daha kararlı ama daha yavaş bir hat verir. Uygulandığında hat hemen yeniden eğitilir: İnternet bağlantısı bir iki dakika kesilir."
+
+msgid "SNR target"
+msgstr "SNR hedefi"
+
+msgid "Saved on the modem: %s"
+msgstr "Modemde kayıtlı: %s"
+
+msgid "Apply"
+msgstr "Uygula"
+
+msgid "Apply SNR target"
+msgstr "SNR hedefini uygula"
+
+msgid "Applying SNR target %s; the DSL line retrains."
+msgstr "SNR hedefi %s uygulanıyor; DSL hattı yeniden eğitiliyor."
 
 msgid "Management VLAN setup"
 msgstr "Yönetim VLAN'ı kurulumu"
@@ -107,8 +149,65 @@ msgstr "\"wan\" üzerindeki mevcut bağlantı değişmez."
 msgid "Cancel"
 msgstr "İptal"
 
-msgid "Apply"
-msgstr "Uygula"
+msgid "Starting the update…"
+msgstr "Güncelleme başlatılıyor…"
+
+msgid "Checking the update channel…"
+msgstr "Güncelleme kanalı denetleniyor…"
+
+msgid "Downloading %s from GitHub…"
+msgstr "%s GitHub'dan indiriliyor…"
+
+msgid "The modem is fetching and verifying %s…"
+msgstr "Modem %s paketini alıyor ve doğruluyor…"
+
+msgid "The modem is installing %s and restarts; this takes a few minutes. Do not unplug it."
+msgstr "Modem %s sürümünü kuruyor ve yeniden başlayacak; bu birkaç dakika sürer. Fişini çekmeyin."
+
+msgid "The modem now runs %s."
+msgstr "Modem artık %s sürümünde."
+
+msgid "Update failed: %s"
+msgstr "Güncelleme başarısız: %s"
+
+msgid "HG633 firmware %s is available"
+msgstr "HG633 yazılımı %s yayında"
+
+msgid "installed: %s"
+msgstr "kurulu: %s"
+
+msgid "Install HG633 firmware %s"
+msgstr "HG633 yazılımı %s kurulsun"
+
+msgid "This router downloads the update from GitHub and passes it to the modem, which verifies its signature and installs it. The modem restarts: the Internet connection is down for a few minutes."
+msgstr "Bu yönlendirici güncellemeyi GitHub'dan indirip modeme verir; modem imzasını doğrular ve kurar. Modem yeniden başlar: İnternet bağlantısı birkaç dakika kesilir."
+
+msgid "Install update"
+msgstr "Güncellemeyi kur"
+
+msgid "The modem firmware is up to date (%s)."
+msgstr "Modem yazılımı güncel (%s)."
+
+msgid "Not checked yet."
+msgstr "Henüz denetlenmedi."
+
+msgid "Release notes"
+msgstr "Sürüm notları"
+
+msgid "Check now"
+msgstr "Şimdi denetle"
+
+msgid "Last check: %s"
+msgstr "Son denetim: %s"
+
+msgid "Firmware update"
+msgstr "Yazılım güncellemesi"
+
+msgid "WAN/DSL events"
+msgstr "WAN/DSL olayları"
+
+msgid "Kept by the modem across reboots, newest first."
+msgstr "Modem yeniden başlatmalarda da saklar; en yenisi üstte."
 
 msgid "d"
 msgstr "g"
@@ -176,12 +275,6 @@ msgstr "Açık"
 msgid "Off"
 msgstr "Kapalı"
 
-msgid "SNR target"
-msgstr "SNR hedefi"
-
-msgid "Auto"
-msgstr "Otomatik"
-
 msgid "Downstream"
 msgstr "İndirme"
 
@@ -190,21 +283,6 @@ msgstr "Yükleme"
 
 msgid "Value"
 msgstr "Değer"
-
-msgid "Open the HG633 settings"
-msgstr "HG633 ayarlarını aç"
-
-msgid "Modem"
-msgstr "Modem"
-
-msgid "DSL line state"
-msgstr "DSL hat durumu"
-
-msgid "Status of the Huawei HG633 in front of this router."
-msgstr "Bu yönlendiricinin önündeki Huawei HG633'ün durumu."
-
-msgid "Open the modem interface"
-msgstr "Modem arayüzünü aç"
 
 msgid "Modem clock set from this router."
 msgstr "Modem saati bu yönlendiriciden ayarlandı."
@@ -217,6 +295,48 @@ msgstr "Modem saati zaten doğru."
 
 msgid "Sync modem clock now"
 msgstr "Modem saatini şimdi eşitle"
+
+msgid "Restart the DSL line"
+msgstr "DSL hattını yeniden başlat"
+
+msgid "The modem resynchronizes the DSL line. The Internet connection is down for about a minute."
+msgstr "Modem DSL hattını yeniden senkronlar. İnternet bağlantısı yaklaşık bir dakika kesilir."
+
+msgid "Restart DSL line"
+msgstr "DSL hattını yeniden başlat"
+
+msgid "The DSL line is resynchronizing."
+msgstr "DSL hattı yeniden senkronlanıyor."
+
+msgid "Reboot the modem"
+msgstr "Modemi yeniden başlat"
+
+msgid "The modem restarts. The Internet connection is down for about two minutes."
+msgstr "Modem yeniden başlar. İnternet bağlantısı yaklaşık iki dakika kesilir."
+
+msgid "Reboot modem"
+msgstr "Modemi yeniden başlat"
+
+msgid "The modem is restarting."
+msgstr "Modem yeniden başlıyor."
+
+msgid "Open the HG633 settings"
+msgstr "HG633 ayarlarını aç"
+
+msgid "Modem"
+msgstr "Modem"
+
+msgid "Firmware updates, SNR target, DSL restart and reboot from this router need HG633 firmware r36 or later on the modem."
+msgstr "Bu yönlendiriciden yazılım güncellemesi, SNR hedefi, DSL yeniden başlatma ve modem yeniden başlatma için modemde HG633 r36 veya sonrası gerekir."
+
+msgid "DSL line state"
+msgstr "DSL hat durumu"
+
+msgid "Status of the Huawei HG633 in front of this router."
+msgstr "Bu yönlendiricinin önündeki Huawei HG633'ün durumu."
+
+msgid "Open the modem interface"
+msgstr "Modem arayüzünü aç"
 
 msgid "1. Connection and line quality"
 msgstr "1. Bağlantı ve hat kalitesi"
@@ -359,26 +479,110 @@ msgstr "Sürücü yüklü değil"
 msgid "Reading DSL processor"
 msgstr "DSL işlemcisi okunuyor"
 
-msgid "Unavailable"
-msgstr "Yok"
-
-msgid "Access denied: check the access key (HG633 System > Administration > OpenWrt Companion)"
-msgstr "Erişim reddedildi: erişim anahtarını kontrol edin (HG633 Sistem > Yönetim > OpenWrt Yardımcısı)"
-
-msgid "The modem has no companion API (HG633 firmware r35 or later is required)"
-msgstr "Modemde yardımcı API'si yok (HG633 yazılımı r35 veya sonrası gerekli)"
-
-msgid "The modem did not answer; check the address and the management VLAN"
-msgstr "Modem yanıt vermedi; adresi ve yönetim VLAN'ını kontrol edin"
-
 msgid "Set a valid modem address"
 msgstr "Geçerli bir modem adresi girin"
 
 msgid "Enter the access key from the modem"
 msgstr "Modemdeki erişim anahtarını girin"
 
+msgid "Access denied: check the access key (HG633 System > Administration > OpenWrt Companion)"
+msgstr "Erişim reddedildi: erişim anahtarını kontrol edin (HG633 Sistem > Yönetim > OpenWrt Yardımcısı)"
+
+msgid "This needs HG633 firmware r36 or later on the modem"
+msgstr "Bunun için modemde HG633 r36 veya sonrası gerekir"
+
+msgid "The modem has no companion API (HG633 firmware r35 or later is required)"
+msgstr "Modemde yardımcı API'si yok (HG633 yazılımı r35 veya sonrası gerekli)"
+
+msgid "The modem reported an error"
+msgstr "Modem bir hata bildirdi"
+
+msgid "The modem did not answer; check the address and the management VLAN"
+msgstr "Modem yanıt vermedi; adresi ve yönetim VLAN'ını kontrol edin"
+
 msgid "Not configured"
 msgstr "Yapılandırılmadı"
 
 msgid "This router clock is not set yet"
 msgstr "Bu yönlendiricinin saati henüz ayarlanmadı"
+
+msgid "Select Auto (0) or an integer from 1 to 45"
+msgstr "Otomatik (0) ya da 1-45 arası bir tam sayı seçin"
+
+msgid "Updates from this router need HG633 firmware r36 or later on the modem"
+msgstr "Bu yönlendiriciden güncelleme için modemde HG633 r36 veya sonrası gerekir"
+
+msgid "Could not reach GitHub. Check the Internet connection of this router."
+msgstr "GitHub'a ulaşılamadı. Bu yönlendiricinin İnternet bağlantısını kontrol edin."
+
+msgid "Invalid firmware channel"
+msgstr "Geçersiz yazılım kanalı"
+
+msgid "No package of this release fits the kernel of the modem"
+msgstr "Bu sürümde modemin çekirdeğine uyan paket yok"
+
+msgid "The update stopped unexpectedly"
+msgstr "Güncelleme beklenmedik şekilde durdu"
+
+msgid "Could not download the firmware package from GitHub"
+msgstr "Yazılım paketi GitHub'dan indirilemedi"
+
+msgid "The downloaded package does not match the channel"
+msgstr "İndirilen paket kanaldakiyle eşleşmiyor"
+
+msgid "The modem did not start the installation in time"
+msgstr "Modem kurulumu zamanında başlatmadı"
+
+msgid "The modem did not come back with the new release; check it in its web interface"
+msgstr "Modem yeni sürümle geri gelmedi; web arayüzünden kontrol edin"
+
+msgid "An update is already running"
+msgstr "Bir güncelleme zaten sürüyor"
+
+msgid "No newer firmware is available for this router."
+msgstr "Bu modem için daha yeni yazılım yok."
+
+msgid "Firmware channel signature verification failed"
+msgstr "Yazılım kanalının imza doğrulaması başarısız"
+
+msgid "Could not download channel.json from the companion router"
+msgstr "channel.json yardımcı yönlendiriciden indirilemedi"
+
+msgid "No firmware package for the running kernel"
+msgstr "Çalışan çekirdek için yazılım paketi yok"
+
+msgid "Firmware package size mismatch"
+msgstr "Yazılım paketi boyutu eşleşmiyor"
+
+msgid "Another firmware update is pending"
+msgstr "Başka bir yazılım güncellemesi bekliyor"
+
+msgid "Another network/update operation is running"
+msgstr "Başka bir ağ/güncelleme işlemi sürüyor"
+
+msgid "Maintenance bootstrap must be installed before kernel firmware updates"
+msgstr "Çekirdek güncellemelerinden önce bakım önyükleyicisi kurulmalı"
+
+msgid "The DSL WAN is not enabled"
+msgstr "DSL WAN etkin değil"
+
+msgid "Another network update is in progress"
+msgstr "Başka bir ağ güncellemesi sürüyor"
+
+msgid "Another settings or update operation is running. Try again after it finishes."
+msgstr "Başka bir ayar ya da güncelleme işlemi sürüyor. Bitince yeniden deneyin."
+
+msgid "Active VDSL PPPoE or DSL bridge profile required"
+msgstr "Etkin bir VDSL PPPoE ya da DSL köprü profili gerekli"
+
+msgid "An SNR change is already running"
+msgstr "Bir SNR değişikliği zaten sürüyor"
+
+msgid "SNR change: DSL sync timeout"
+msgstr "SNR değişikliği: DSL senkronu zaman aşımına uğradı"
+
+msgid "Stop the field test before changing SNR"
+msgstr "SNR'yi değiştirmeden önce saha testini durdurun"
+
+msgid "The companion must use IPv4"
+msgstr "Yardımcı yönlendirici IPv4 kullanmalı"

@@ -1,18 +1,38 @@
 #!/bin/sh
 # rpcd plugin for luci-app-hg633
 
+C=/usr/sbin/hg633-companion
+
+answer() {
+	local out
+	out=$("$@")
+	[ -n "$out" ] || out='{"error":"No answer"}'
+	printf '%s\n' "$out"
+}
+
 case "$1" in
 	list)
-		echo '{"status":{},"sync":{}}'
+		echo '{"status":{},"sync":{},"snr_status":{},"snr_set":{"target":"0"},"events":{},"reboot":{},"dslreset":{},"update_status":{},"update_check":{},"update_install":{}}'
 		;;
 	call)
 		case "$2" in
-			status) /usr/sbin/hg633-companion status ;;
-			sync)
-				out=$(/usr/sbin/hg633-companion sync)
-				[ -n "$out" ] || out='{"error":"No answer"}'
-				printf '%s\n' "$out"
+			status) $C status ;;
+			sync) answer $C sync ;;
+			snr_status) answer $C snr ;;
+			snr_set)
+				read -r input
+				target=$(printf '%s' "$input" | jsonfilter -e '@.target' 2>/dev/null)
+				case "$target" in
+					''|*[!0-9]*) echo '{"error":"Select Auto (0) or an integer from 1 to 45"}' ;;
+					*) answer $C snr "$target" ;;
+				esac
 				;;
+			events) answer $C events ;;
+			reboot) answer $C reboot ;;
+			dslreset) answer $C dslreset ;;
+			update_status) answer $C update-status ;;
+			update_check) answer $C update-check ;;
+			update_install) answer $C update-install ;;
 		esac
 		;;
 esac

@@ -8,12 +8,19 @@ In DSL bridge mode the HG633 forwards the DSL line to this router and has no Int
 - keeps the modem clock in sync (every 15 minutes by default) unless the modem synchronized it by NTP;
 - creates the management VLAN interface on this router, for DSA ports (`wan.4000`) and swconfig switches (switch VLAN with CPU and WAN tagged), applied with LuCI's rollback.
 
+With HG633 r36 or later also:
+
+- **firmware updates**: once a day (can be turned off) this router looks for a newer HG633 release in the signed update channel on GitHub and shows it on the status page. **Install update** downloads the package, checks its size and SHA256 against the channel and serves it to the modem only, on port 8633 (a temporary firewall rule and `uhttpd`, removed afterwards). The modem verifies the channel signature, release, kernel, size and SHA256 itself, installs and restarts. Nothing is installed without the button;
+- the **DSL training target (SNR)**: Auto or 1–45 dB, applied at once (the line retrains);
+- **Restart DSL line** and **Reboot modem**;
+- the modem's **WAN/DSL event log**, which survives reboots.
+
 Türkçe arayüz paketle gelir (LuCI dili Türkçe seçiliyse).
 
 ## Requirements
 
 - OpenWrt 21.02 or later with the JavaScript LuCI (`luci-base`, `rpcd`, `uclient-fetch`).
-- HG633 port r35 or later. On the modem: **System > Administration > OpenWrt Companion > Enable**, and in DSL bridge mode the **management VLAN** in the WAN settings.
+- HG633 port r35 or later (r36 or later for updates, SNR, DSL restart, reboot and events). On the modem: **System > Administration > OpenWrt Companion > Enable**, and in DSL bridge mode the **management VLAN** in the WAN settings.
 
 ## Install
 
@@ -35,7 +42,7 @@ Then **Network > HG633 Modem**: enter the modem address (default `192.168.50.1`)
 
 ## How it talks to the modem
 
-`/usr/sbin/hg633-companion` sends the access key as the HTTP Basic auth password (GET) to `http://<modem>/cgi-bin/luci/hg633api/status` and `.../time` (see `docs/COMPANION-API.md` in the port repository). The key is stored in `/etc/config/hg633`; the modem's root password is never used. A procd service (`hg633-companion`) sends the clock.
+`/usr/sbin/hg633-companion` sends the access key as the HTTP Basic auth password (GET) to `http://<modem>/cgi-bin/luci/hg633api/<endpoint>` (`status`, `time`; from r36 `snr`, `events`, `reboot`, `dslreset`, `update`; see `docs/COMPANION-API.md` in the port repository). The key is stored in `/etc/config/hg633`; the modem's root password is never used. A procd service (`hg633-companion`) sends the clock and runs the daily update check.
 
 ## Build
 
