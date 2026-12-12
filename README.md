@@ -20,6 +20,7 @@ Türkçe arayüz paketle gelir (LuCI dili Türkçe seçiliyse).
 ## Requirements
 
 - OpenWrt 21.02 or later with the JavaScript LuCI (`luci-base`, `rpcd`, `uclient-fetch`).
+- For firmware updates, HTTPS in `uclient-fetch` (`libustream-*-ssl` and `ca-bundle`, included in the default images) and Internet access on this router.
 - HG633 port r35 or later (r36 or later for updates, SNR, DSL restart, reboot and events). On the modem: **System > Administration > OpenWrt Companion > Enable**, and in DSL bridge mode the **management VLAN** in the WAN settings.
 
 ## Install
