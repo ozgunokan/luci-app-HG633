@@ -11,6 +11,9 @@ var callSync = rpc.declare({ object: 'luci.hg633', method: 'sync' });
 
 // Row labels and values come from the modem in English; known ones are
 // listed in the translation catalog (see po/templates/hg633.pot).
+// Lua encodes an empty table as {}: treat anything that is not an array as empty.
+function arr(x) { return Array.isArray(x) ? x : []; }
+
 var T = function(s) { return (s != null && s !== '') ? _(String(s)) : '-'; };
 
 function uptime(s) {
@@ -51,12 +54,16 @@ function summary(s) {
 }
 
 function group(g) {
-	var rows = [E('tr', { 'class': 'tr table-titles' }, [
-		E('th', { 'class': 'th' }, _('Value')),
+	var two = arr(g.rows).some(function(r) { return r.down !== undefined || r.up !== undefined; });
+	var rows = [E('tr', { 'class': 'tr table-titles' }, two ? [
+		E('th', { 'class': 'th' }, ''),
 		E('th', { 'class': 'th' }, _('Downstream')),
 		E('th', { 'class': 'th' }, _('Upstream'))
+	] : [
+		E('th', { 'class': 'th' }, ''),
+		E('th', { 'class': 'th' }, _('Value'))
 	])];
-	(g.rows || []).forEach(function(r) {
+	arr(g.rows).forEach(function(r) {
 		var unit = r.unit ? ' ' + T(r.unit) : '';
 		var both = r.down !== undefined || r.up !== undefined;
 		var v = function(x) { return (x === undefined || x === 'Unavailable') ? T('Unavailable') : x + unit; };
@@ -66,7 +73,7 @@ function group(g) {
 			E('td', { 'class': 'td left' }, v(r.up))
 		] : [
 			E('td', { 'class': 'td left' }, T(r.label)),
-			E('td', { 'class': 'td left', 'colspan': 2 }, v(r.value))
+			E('td', { 'class': 'td left', 'colspan': two ? 2 : 1 }, v(r.value))
 		]));
 	});
 	return E('div', { 'class': 'cbi-section' }, [
@@ -89,7 +96,7 @@ return view.extend({
 		var parts = [E('div', { 'class': 'cbi-section' }, [E('h3', {}, _('Modem')), summary(s)])];
 		if (s.dsl_state)
 			parts.push(E('p', {}, [E('strong', {}, _('DSL line state') + ': '), T(s.dsl_state)]));
-		(s.dsl_groups || []).forEach(function(g) { parts.push(group(g)); });
+		arr(s.dsl_groups).forEach(function(g) { parts.push(group(g)); });
 		return E('div', {}, parts);
 	},
 

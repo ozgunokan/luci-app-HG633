@@ -1,6 +1,6 @@
 #!/bin/sh
 # luci-app-hg633 backend: talks to the HG633 companion API
-# (POST /cgi-bin/luci/hg633api/{status,time} with the access key).
+# (GET /cgi-bin/luci/hg633api/{status,time}, access key as Basic auth).
 #   hg633-companion status   print the modem status JSON (or {"error":...})
 #   hg633-companion sync     send this router's clock once
 #   hg633-companion loop     send the clock every <interval> minutes
@@ -28,17 +28,21 @@ load() {
 	[ "$INTERVAL" -ge 1 ] || INTERVAL=1
 }
 
-# post <endpoint> [extra form data]; prints the body, returns non-zero on failure
-post() {
+# get <endpoint> [query]; prints the body, returns non-zero on failure.
+# The key goes as the Basic auth password: the modem answers 401 and
+# uclient-fetch resends the GET with the credentials. (uclient-fetch sends
+# POST bodies chunked, which the modem's web server does not decode, and
+# does not resend a POST after 401.)
+get() {
 	local err out
 	err=$(mktemp /tmp/hg633-companion.XXXXXX) || return 1
-	out=$(uclient-fetch -q -T 10 -O - --post-data="key=$KEY$2" \
-		"http://$ADDRESS/cgi-bin/luci/hg633api/$1" 2>"$err")
+	out=$(uclient-fetch -T 10 -O - --user=hg633 --password="$KEY" \
+		"http://$ADDRESS/cgi-bin/luci/hg633api/$1${2:+?$2}" 2>"$err")
 	local rc=$?
 	if [ $rc -ne 0 ]; then
-		if grep -q '403' "$err"; then
+		if grep -q 'HTTP error 40[13]' "$err"; then
 			REASON='Access denied: check the access key (HG633 System > Administration > OpenWrt Companion)'
-		elif grep -q '404' "$err"; then
+		elif grep -q 'HTTP error 404' "$err"; then
 			REASON='The modem has no companion API (HG633 firmware r35 or later is required)'
 		else
 			REASON='The modem did not answer; check the address and the management VLAN'
@@ -54,7 +58,7 @@ status() {
 	load
 	[ -n "$ADDRESS" ] || { json_error 'Set a valid modem address'; return 0; }
 	[ -n "$KEY" ] || { json_error 'Enter the access key from the modem'; return 0; }
-	post status || json_error "$REASON"
+	get status || json_error "$REASON"
 }
 
 sync_time() {
@@ -64,7 +68,7 @@ sync_time() {
 	now=$(date +%s)
 	# Never push an unset clock (before 2024) to the modem.
 	[ "$now" -ge 1704067200 ] || { json_error 'This router clock is not set yet'; return 1; }
-	post time "&epoch=$now" || { json_error "$REASON"; return 1; }
+	get time "epoch=$now" || { json_error "$REASON"; return 1; }
 }
 
 case "$1" in

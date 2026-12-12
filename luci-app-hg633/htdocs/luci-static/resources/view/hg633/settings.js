@@ -158,7 +158,7 @@ return view.extend({
 				return ui.addNotification(null, E('p', {}, _('Interface "hg633" already exists (%s). Edit it under Network > Interfaces.').format(uci.get('network', 'hg633', 'device'))), 'info');
 			try { p = plan(vid); } catch (e) { return ui.addNotification(null, E('p', {}, e.message), 'warning'); }
 			ui.showModal(_('Create management interface'), [
-				E('ul', {}, describe(p, vid, ip).map(function(l) { return E('li', {}, l); })),
+				E('ul', { 'style': 'list-style: disc; padding-left: 1.5em' }, describe(p, vid, ip).map(function(l) { return E('li', {}, l); })),
 				E('p', {}, _('The PPPoE connection on "wan" is not changed.')),
 				E('div', { 'class': 'right' }, [
 					E('button', { 'class': 'btn', 'click': ui.hideModal }, _('Cancel')), ' ',
