@@ -1,0 +1,18 @@
+#!/bin/sh
+# rpcd plugin for luci-app-hg633
+
+case "$1" in
+	list)
+		echo '{"status":{},"sync":{}}'
+		;;
+	call)
+		case "$2" in
+			status) /usr/sbin/hg633-companion status ;;
+			sync)
+				out=$(/usr/sbin/hg633-companion sync)
+				[ -n "$out" ] || out='{"error":"No answer"}'
+				printf '%s\n' "$out"
+				;;
+		esac
+		;;
+esac

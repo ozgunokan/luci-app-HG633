@@ -1,0 +1,380 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+msgid "No WAN interface named \"wan\" was found."
+msgstr ""
+
+msgid "The WAN device is a bridge; create the VLAN device manually."
+msgstr ""
+
+msgid "Could not identify the CPU and WAN switch ports (%s). Add the switch VLAN manually."
+msgstr ""
+
+msgid "VLAN %d already exists in the switch configuration."
+msgstr ""
+
+msgid "Switch %s: add VLAN %d with ports %s (CPU and WAN tagged)."
+msgstr ""
+
+msgid "Add the 802.1q device %s on %s."
+msgstr ""
+
+msgid "Interface \"hg633\" on %s with static address %s/24, no gateway and no DNS."
+msgstr ""
+
+msgid "DHCP server disabled on this interface; interface added to the \"wan\" firewall zone."
+msgstr ""
+
+msgid "HG633 Modem"
+msgstr ""
+
+msgid "Connects this router to a Huawei HG633 running the HG633 OpenWrt port (r35 or later). In DSL bridge mode the modem has no Internet of its own: this router shows its DSL status and keeps its clock in sync through the management VLAN."
+msgstr ""
+
+msgid "Modem access"
+msgstr ""
+
+msgid "Modem address"
+msgstr ""
+
+msgid "LAN address of the HG633, reachable from this router."
+msgstr ""
+
+msgid "Access key"
+msgstr ""
+
+msgid "On the HG633: System > Administration > OpenWrt Companion > Enable, then copy the key here."
+msgstr ""
+
+msgid "The key is 32 hexadecimal characters."
+msgstr ""
+
+msgid "Keep the modem clock in sync"
+msgstr ""
+
+msgid "Sends this router's clock to the modem unless the modem synchronized it by NTP itself."
+msgstr ""
+
+msgid "Interval (minutes)"
+msgstr ""
+
+msgid "Connection test"
+msgstr ""
+
+msgid "Test"
+msgstr ""
+
+msgid "Connected to the modem (%s)."
+msgstr ""
+
+msgid "No answer from the modem"
+msgstr ""
+
+msgid "Management VLAN setup"
+msgstr ""
+
+msgid "In DSL bridge mode untagged traffic on the modem's LAN4 goes to the DSL line. Enable the management VLAN in the modem's WAN settings, then create the matching VLAN interface here. Changes are applied with rollback: if this router becomes unreachable, they are reverted."
+msgstr ""
+
+msgid "Management VLAN ID"
+msgstr ""
+
+msgid "Must match the modem (default 4000)."
+msgstr ""
+
+msgid "Address of this router"
+msgstr ""
+
+msgid "In the modem's LAN subnet, not used by another device."
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Create management interface"
+msgstr ""
+
+msgid "Interface \"hg633\" already exists (%s). Edit it under Network > Interfaces."
+msgstr ""
+
+msgid "The PPPoE connection on \"wan\" is not changed."
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "d"
+msgstr ""
+
+msgid "h"
+msgstr ""
+
+msgid "m"
+msgstr ""
+
+msgid "DSL bridge active"
+msgstr ""
+
+msgid "Connected"
+msgstr ""
+
+msgid "Connecting"
+msgstr ""
+
+msgid "Waiting for DSL"
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
+msgid "Synchronized by NTP"
+msgstr ""
+
+msgid "Set by the companion or a browser"
+msgstr ""
+
+msgid "Not synchronized"
+msgstr ""
+
+msgid "Firmware"
+msgstr ""
+
+msgid "Host name"
+msgstr ""
+
+msgid "Uptime"
+msgstr ""
+
+msgid "Modem time"
+msgstr ""
+
+msgid "Clock"
+msgstr ""
+
+msgid "WAN"
+msgstr ""
+
+msgid "DSL bridge"
+msgstr ""
+
+msgid "DSL VLAN"
+msgstr ""
+
+msgid "Management VLAN"
+msgstr ""
+
+msgid "On"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "SNR target"
+msgstr ""
+
+msgid "Auto"
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "Downstream"
+msgstr ""
+
+msgid "Upstream"
+msgstr ""
+
+msgid "Open the HG633 settings"
+msgstr ""
+
+msgid "Modem"
+msgstr ""
+
+msgid "DSL line state"
+msgstr ""
+
+msgid "Status of the Huawei HG633 in front of this router."
+msgstr ""
+
+msgid "Open the modem interface"
+msgstr ""
+
+msgid "Modem clock set from this router."
+msgstr ""
+
+msgid "The modem clock is synchronized by NTP."
+msgstr ""
+
+msgid "The modem clock is already correct."
+msgstr ""
+
+msgid "Sync modem clock now"
+msgstr ""
+
+msgid "1. Connection and line quality"
+msgstr ""
+
+msgid "Downstream is DSLAM to router; upstream is router to DSLAM. Physical readings require ShowTime."
+msgstr ""
+
+msgid "DSL modulation and annex"
+msgstr ""
+
+msgid "Current sync rate"
+msgstr ""
+
+msgid "kbps"
+msgstr ""
+
+msgid "Attainable rate"
+msgstr ""
+
+msgid "SNR margin"
+msgstr ""
+
+msgid "dB"
+msgstr ""
+
+msgid "Line attenuation"
+msgstr ""
+
+msgid "Transmit power"
+msgstr ""
+
+msgid "vendor raw"
+msgstr ""
+
+msgid "Data path"
+msgstr ""
+
+msgid "DSL power state"
+msgstr ""
+
+msgid "2. Errors and stability"
+msgstr ""
+
+msgid "Counters are cumulative or last-ShowTime data. A total alone does not give an error rate. With no line, zero does not prove a healthy circuit."
+msgstr ""
+
+msgid "CRC errors (ShowTime)"
+msgstr ""
+
+msgid "errors"
+msgstr ""
+
+msgid "Errored seconds (ES)"
+msgstr ""
+
+msgid "seconds"
+msgstr ""
+
+msgid "Severely errored seconds (SES)"
+msgstr ""
+
+msgid "FEC corrections (ShowTime)"
+msgstr ""
+
+msgid "corrections"
+msgstr ""
+
+msgid "Correctable RS words"
+msgstr ""
+
+msgid "words"
+msgstr ""
+
+msgid "Uncorrectable RS words"
+msgstr ""
+
+msgid "HEC errors"
+msgstr ""
+
+msgid "Initialization timeouts"
+msgstr ""
+
+msgid "TotalStart (vendor counter)"
+msgstr ""
+
+msgid "STStart (vendor counter)"
+msgstr ""
+
+msgid "3. Protection, bands and peer identity"
+msgstr ""
+
+msgid "Configuration readback is not evidence that a feature is negotiated on a live line."
+msgstr ""
+
+msgid "Trellis"
+msgstr ""
+
+msgid "Line coding"
+msgstr ""
+
+msgid "Actual SNR mode"
+msgstr ""
+
+msgid "SNR margin per band"
+msgstr ""
+
+msgid "Local vendor ID"
+msgstr ""
+
+msgid "Local country code"
+msgstr ""
+
+msgid "Remote DSLAM vendor ID"
+msgstr ""
+
+msgid "Remote country code"
+msgstr ""
+
+msgid "4. PTM, ATM and internal Ethernet"
+msgstr ""
+
+msgid "Transport counters come from the DSL processor. They do not represent your separate Ethernet WAN."
+msgstr ""
+
+msgid "5. DSL firmware and processor"
+msgstr ""
+
+msgid "Firmware, hardware and resource readback from the DSL processor."
+msgstr ""
+
+msgid "6. Connection and ATM channel details"
+msgstr ""
+
+msgid "Readback of all eight connection slots and ATM channels. An empty slot is not an active service."
+msgstr ""
+
+msgid "Driver not loaded"
+msgstr ""
+
+msgid "Reading DSL processor"
+msgstr ""
+
+msgid "Unavailable"
+msgstr ""
+
+msgid "Access denied: check the access key (HG633 System > Administration > OpenWrt Companion)"
+msgstr ""
+
+msgid "The modem has no companion API (HG633 firmware r35 or later is required)"
+msgstr ""
+
+msgid "The modem did not answer; check the address and the management VLAN"
+msgstr ""
+
+msgid "Set a valid modem address"
+msgstr ""
+
+msgid "Enter the access key from the modem"
+msgstr ""
+
+msgid "Not configured"
+msgstr ""
+
+msgid "This router clock is not set yet"
+msgstr ""

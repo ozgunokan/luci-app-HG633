@@ -1,0 +1,17 @@
+{
+	"luci-app-hg633": {
+		"description": "Grant access to the HG633 modem companion",
+		"read": {
+			"ubus": {
+				"luci.hg633": [ "status" ]
+			},
+			"uci": [ "hg633" ]
+		},
+		"write": {
+			"ubus": {
+				"luci.hg633": [ "sync" ]
+			},
+			"uci": [ "hg633", "network", "dhcp", "firewall" ]
+		}
+	}
+}

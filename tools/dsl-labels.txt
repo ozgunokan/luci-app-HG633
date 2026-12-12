@@ -1,0 +1,49 @@
+1. Connection and line quality
+Downstream is DSLAM to router; upstream is router to DSLAM. Physical readings require ShowTime.
+DSL line state
+DSL modulation and annex
+Current sync rate
+kbps
+Attainable rate
+SNR margin
+dB
+Line attenuation
+Transmit power
+vendor raw
+Data path
+DSL power state
+2. Errors and stability
+Counters are cumulative or last-ShowTime data. A total alone does not give an error rate. With no line, zero does not prove a healthy circuit.
+CRC errors (ShowTime)
+errors
+Errored seconds (ES)
+seconds
+Severely errored seconds (SES)
+FEC corrections (ShowTime)
+corrections
+Correctable RS words
+words
+Uncorrectable RS words
+HEC errors
+Initialization timeouts
+TotalStart (vendor counter)
+STStart (vendor counter)
+3. Protection, bands and peer identity
+Configuration readback is not evidence that a feature is negotiated on a live line.
+Trellis
+Line coding
+Actual SNR mode
+SNR margin per band
+Local vendor ID
+Local country code
+Remote DSLAM vendor ID
+Remote country code
+4. PTM, ATM and internal Ethernet
+Transport counters come from the DSL processor. They do not represent your separate Ethernet WAN.
+5. DSL firmware and processor
+Firmware, hardware and resource readback from the DSL processor.
+6. Connection and ATM channel details
+Readback of all eight connection slots and ATM channels. An empty slot is not an active service.
+Driver not loaded
+Reading DSL processor
+Unavailable

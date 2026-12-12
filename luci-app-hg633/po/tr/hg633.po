@@ -1,0 +1,381 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+"Language: tr\n"
+
+msgid "No WAN interface named \"wan\" was found."
+msgstr "\"wan\" adlı WAN arayüzü bulunamadı."
+
+msgid "The WAN device is a bridge; create the VLAN device manually."
+msgstr "WAN aygıtı bir köprü; VLAN aygıtını elle oluşturun."
+
+msgid "Could not identify the CPU and WAN switch ports (%s). Add the switch VLAN manually."
+msgstr "CPU ve WAN switch portları belirlenemedi (%s). Switch VLAN'ını elle ekleyin."
+
+msgid "VLAN %d already exists in the switch configuration."
+msgstr "VLAN %d switch yapılandırmasında zaten var."
+
+msgid "Switch %s: add VLAN %d with ports %s (CPU and WAN tagged)."
+msgstr "Switch %s: VLAN %d, %s portlarıyla eklenecek (CPU ve WAN etiketli)."
+
+msgid "Add the 802.1q device %s on %s."
+msgstr "802.1q aygıtı %s, %s üzerinde eklenecek."
+
+msgid "Interface \"hg633\" on %s with static address %s/24, no gateway and no DNS."
+msgstr "%s üzerinde \"hg633\" arayüzü: statik adres %s/24, ağ geçidi ve DNS yok."
+
+msgid "DHCP server disabled on this interface; interface added to the \"wan\" firewall zone."
+msgstr "Bu arayüzde DHCP sunucusu kapalı; arayüz \"wan\" güvenlik duvarı bölgesine eklenir."
+
+msgid "HG633 Modem"
+msgstr "HG633 Modem"
+
+msgid "Connects this router to a Huawei HG633 running the HG633 OpenWrt port (r35 or later). In DSL bridge mode the modem has no Internet of its own: this router shows its DSL status and keeps its clock in sync through the management VLAN."
+msgstr "Bu yönlendiriciyi HG633 OpenWrt portu (r35 veya sonrası) çalışan bir Huawei HG633'e bağlar. DSL köprü modunda modemin kendi interneti yoktur: bu yönlendirici yönetim VLAN'ı üzerinden DSL durumunu gösterir ve modemin saatini güncel tutar."
+
+msgid "Modem access"
+msgstr "Modem erişimi"
+
+msgid "Modem address"
+msgstr "Modem adresi"
+
+msgid "LAN address of the HG633, reachable from this router."
+msgstr "HG633'ün bu yönlendiriciden erişilebilen LAN adresi."
+
+msgid "Access key"
+msgstr "Erişim anahtarı"
+
+msgid "On the HG633: System > Administration > OpenWrt Companion > Enable, then copy the key here."
+msgstr "HG633'te: Sistem > Yönetim > OpenWrt Yardımcısı > Etkinleştir, sonra anahtarı buraya kopyalayın."
+
+msgid "The key is 32 hexadecimal characters."
+msgstr "Anahtar 32 onaltılık karakterdir."
+
+msgid "Keep the modem clock in sync"
+msgstr "Modem saatini güncel tut"
+
+msgid "Sends this router's clock to the modem unless the modem synchronized it by NTP itself."
+msgstr "Modem saatini kendisi NTP ile senkronlamadıysa bu yönlendiricinin saatini modeme gönderir."
+
+msgid "Interval (minutes)"
+msgstr "Aralık (dakika)"
+
+msgid "Connection test"
+msgstr "Bağlantı testi"
+
+msgid "Test"
+msgstr "Dene"
+
+msgid "Connected to the modem (%s)."
+msgstr "Modeme bağlanıldı (%s)."
+
+msgid "No answer from the modem"
+msgstr "Modemden yanıt yok"
+
+msgid "Management VLAN setup"
+msgstr "Yönetim VLAN'ı kurulumu"
+
+msgid "In DSL bridge mode untagged traffic on the modem's LAN4 goes to the DSL line. Enable the management VLAN in the modem's WAN settings, then create the matching VLAN interface here. Changes are applied with rollback: if this router becomes unreachable, they are reverted."
+msgstr "DSL köprü modunda modemin LAN4'üne gelen etiketsiz trafik DSL hattına gider. Modemin WAN ayarlarında yönetim VLAN'ını açın, sonra eşleşen VLAN arayüzünü burada oluşturun. Değişiklikler geri alma korumasıyla uygulanır: bu yönlendiriciye erişim kesilirse geri alınır."
+
+msgid "Management VLAN ID"
+msgstr "Yönetim VLAN ID"
+
+msgid "Must match the modem (default 4000)."
+msgstr "Modemdekiyle aynı olmalı (varsayılan 4000)."
+
+msgid "Address of this router"
+msgstr "Bu yönlendiricinin adresi"
+
+msgid "In the modem's LAN subnet, not used by another device."
+msgstr "Modemin LAN alt ağında, başka bir cihazın kullanmadığı bir adres."
+
+msgid "Create"
+msgstr "Oluştur"
+
+msgid "Create management interface"
+msgstr "Yönetim arayüzünü oluştur"
+
+msgid "Interface \"hg633\" already exists (%s). Edit it under Network > Interfaces."
+msgstr "\"hg633\" arayüzü zaten var (%s). Ağ > Arayüzler altında düzenleyin."
+
+msgid "The PPPoE connection on \"wan\" is not changed."
+msgstr "\"wan\" üzerindeki PPPoE bağlantısı değişmez."
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Apply"
+msgstr "Uygula"
+
+msgid "d"
+msgstr "g"
+
+msgid "h"
+msgstr "sa"
+
+msgid "m"
+msgstr "dk"
+
+msgid "DSL bridge active"
+msgstr "DSL köprüsü etkin"
+
+msgid "Connected"
+msgstr "Bağlı"
+
+msgid "Connecting"
+msgstr "Bağlanıyor"
+
+msgid "Waiting for DSL"
+msgstr "DSL bekleniyor"
+
+msgid "Stopped"
+msgstr "Durduruldu"
+
+msgid "Synchronized by NTP"
+msgstr "NTP ile senkronlandı"
+
+msgid "Set by the companion or a browser"
+msgstr "Yardımcı ya da tarayıcı tarafından ayarlandı"
+
+msgid "Not synchronized"
+msgstr "Senkronlanmadı"
+
+msgid "Firmware"
+msgstr "Yazılım"
+
+msgid "Host name"
+msgstr "Ana bilgisayar adı"
+
+msgid "Uptime"
+msgstr "Çalışma süresi"
+
+msgid "Modem time"
+msgstr "Modem saati"
+
+msgid "Clock"
+msgstr "Saat"
+
+msgid "WAN"
+msgstr "WAN"
+
+msgid "DSL bridge"
+msgstr "DSL köprüsü"
+
+msgid "DSL VLAN"
+msgstr "DSL VLAN"
+
+msgid "Management VLAN"
+msgstr "Yönetim VLAN'ı"
+
+msgid "On"
+msgstr "Açık"
+
+msgid "Off"
+msgstr "Kapalı"
+
+msgid "SNR target"
+msgstr "SNR hedefi"
+
+msgid "Auto"
+msgstr "Otomatik"
+
+msgid "Value"
+msgstr "Değer"
+
+msgid "Downstream"
+msgstr "İndirme"
+
+msgid "Upstream"
+msgstr "Yükleme"
+
+msgid "Open the HG633 settings"
+msgstr "HG633 ayarlarını aç"
+
+msgid "Modem"
+msgstr "Modem"
+
+msgid "DSL line state"
+msgstr "DSL hat durumu"
+
+msgid "Status of the Huawei HG633 in front of this router."
+msgstr "Bu yönlendiricinin önündeki Huawei HG633'ün durumu."
+
+msgid "Open the modem interface"
+msgstr "Modem arayüzünü aç"
+
+msgid "Modem clock set from this router."
+msgstr "Modem saati bu yönlendiriciden ayarlandı."
+
+msgid "The modem clock is synchronized by NTP."
+msgstr "Modem saati NTP ile senkron."
+
+msgid "The modem clock is already correct."
+msgstr "Modem saati zaten doğru."
+
+msgid "Sync modem clock now"
+msgstr "Modem saatini şimdi eşitle"
+
+msgid "1. Connection and line quality"
+msgstr "1. Bağlantı ve hat kalitesi"
+
+msgid "Downstream is DSLAM to router; upstream is router to DSLAM. Physical readings require ShowTime."
+msgstr "İndirme DSLAM'dan yönlendiriciye, yükleme yönlendiriciden DSLAM'a doğrudur. Fiziksel okumalar ShowTime gerektirir."
+
+msgid "DSL modulation and annex"
+msgstr "DSL modülasyonu ve ek"
+
+msgid "Current sync rate"
+msgstr "Geçerli senkron hızı"
+
+msgid "kbps"
+msgstr "kbps"
+
+msgid "Attainable rate"
+msgstr "Ulaşılabilir hız"
+
+msgid "SNR margin"
+msgstr "SNR payı"
+
+msgid "dB"
+msgstr "dB"
+
+msgid "Line attenuation"
+msgstr "Hat zayıflaması"
+
+msgid "Transmit power"
+msgstr "Gönderim gücü"
+
+msgid "vendor raw"
+msgstr "üretici ham değeri"
+
+msgid "Data path"
+msgstr "Veri yolu"
+
+msgid "DSL power state"
+msgstr "DSL güç durumu"
+
+msgid "2. Errors and stability"
+msgstr "2. Hatalar ve kararlılık"
+
+msgid "Counters are cumulative or last-ShowTime data. A total alone does not give an error rate. With no line, zero does not prove a healthy circuit."
+msgstr "Sayaçlar birikimli veya son ShowTime verisidir. Toplam tek başına hata oranı vermez. Hat yokken sıfır, sağlıklı bir devreyi kanıtlamaz."
+
+msgid "CRC errors (ShowTime)"
+msgstr "CRC hataları (ShowTime)"
+
+msgid "errors"
+msgstr "hata"
+
+msgid "Errored seconds (ES)"
+msgstr "Hatalı saniyeler (ES)"
+
+msgid "seconds"
+msgstr "saniye"
+
+msgid "Severely errored seconds (SES)"
+msgstr "Ciddi hatalı saniyeler (SES)"
+
+msgid "FEC corrections (ShowTime)"
+msgstr "FEC düzeltmeleri (ShowTime)"
+
+msgid "corrections"
+msgstr "düzeltme"
+
+msgid "Correctable RS words"
+msgstr "Düzeltilebilir RS sözcükleri"
+
+msgid "words"
+msgstr "kelime"
+
+msgid "Uncorrectable RS words"
+msgstr "Düzeltilemeyen RS sözcükleri"
+
+msgid "HEC errors"
+msgstr "HEC hataları"
+
+msgid "Initialization timeouts"
+msgstr "Başlatma zaman aşımları"
+
+msgid "TotalStart (vendor counter)"
+msgstr "TotalStart (üretici sayacı)"
+
+msgid "STStart (vendor counter)"
+msgstr "STStart (üretici sayacı)"
+
+msgid "3. Protection, bands and peer identity"
+msgstr "3. Koruma, bantlar ve karşı taraf kimliği"
+
+msgid "Configuration readback is not evidence that a feature is negotiated on a live line."
+msgstr "Yapılandırmanın okunması, özelliğin canlı hatta anlaşıldığını kanıtlamaz."
+
+msgid "Trellis"
+msgstr "Trellis"
+
+msgid "Line coding"
+msgstr "Hat kodlaması"
+
+msgid "Actual SNR mode"
+msgstr "Gerçek SNR modu"
+
+msgid "SNR margin per band"
+msgstr "Bant başına SNR payı"
+
+msgid "Local vendor ID"
+msgstr "Yerel üretici kimliği"
+
+msgid "Local country code"
+msgstr "Yerel ülke kodu"
+
+msgid "Remote DSLAM vendor ID"
+msgstr "Uzak DSLAM üretici kimliği"
+
+msgid "Remote country code"
+msgstr "Uzak ülke kodu"
+
+msgid "4. PTM, ATM and internal Ethernet"
+msgstr "4. PTM, ATM ve dahili Ethernet"
+
+msgid "Transport counters come from the DSL processor. They do not represent your separate Ethernet WAN."
+msgstr "Aktarım sayaçları DSL işlemcisinden gelir. Ayrı Ethernet WAN'ınızı göstermez."
+
+msgid "5. DSL firmware and processor"
+msgstr "5. DSL yazılımı ve işlemcisi"
+
+msgid "Firmware, hardware and resource readback from the DSL processor."
+msgstr "DSL işlemcisinden okunan yazılım, donanım ve kaynak bilgisi."
+
+msgid "6. Connection and ATM channel details"
+msgstr "6. Bağlantı ve ATM kanalı ayrıntıları"
+
+msgid "Readback of all eight connection slots and ATM channels. An empty slot is not an active service."
+msgstr "Sekiz bağlantı yuvasının ve ATM kanallarının okuması. Boş yuva etkin bir servis değildir."
+
+msgid "Driver not loaded"
+msgstr "Sürücü yüklü değil"
+
+msgid "Reading DSL processor"
+msgstr "DSL işlemcisi okunuyor"
+
+msgid "Unavailable"
+msgstr "Yok"
+
+msgid "Access denied: check the access key (HG633 System > Administration > OpenWrt Companion)"
+msgstr "Erişim reddedildi: erişim anahtarını kontrol edin (HG633 Sistem > Yönetim > OpenWrt Yardımcısı)"
+
+msgid "The modem has no companion API (HG633 firmware r35 or later is required)"
+msgstr "Modemde yardımcı API'si yok (HG633 yazılımı r35 veya sonrası gerekli)"
+
+msgid "The modem did not answer; check the address and the management VLAN"
+msgstr "Modem yanıt vermedi; adresi ve yönetim VLAN'ını kontrol edin"
+
+msgid "Set a valid modem address"
+msgstr "Geçerli bir modem adresi girin"
+
+msgid "Enter the access key from the modem"
+msgstr "Modemdeki erişim anahtarını girin"
+
+msgid "Not configured"
+msgstr "Yapılandırılmadı"
+
+msgid "This router clock is not set yet"
+msgstr "Bu yönlendiricinin saati henüz ayarlanmadı"

@@ -1,0 +1,81 @@
+#!/bin/sh
+# luci-app-hg633 backend: talks to the HG633 companion API
+# (POST /cgi-bin/luci/hg633api/{status,time} with the access key).
+#   hg633-companion status   print the modem status JSON (or {"error":...})
+#   hg633-companion sync     send this router's clock once
+#   hg633-companion loop     send the clock every <interval> minutes
+
+. /lib/functions.sh
+
+json_error() { printf '{"error":"%s"}\n' "$1"; }
+
+load() {
+	config_load hg633
+	config_get ADDRESS main address 192.168.50.1
+	config_get KEY main key ''
+	config_get TIMESYNC main timesync 1
+	config_get INTERVAL main interval 15
+	case "$ADDRESS" in
+		''|*[!0-9A-Za-z.:-]*) ADDRESS= ;;
+	esac
+	case "$KEY" in
+		*[!0-9a-f]*) KEY= ;;
+	esac
+	[ ${#KEY} -eq 32 ] || KEY=
+	case "$INTERVAL" in
+		''|*[!0-9]*) INTERVAL=15 ;;
+	esac
+	[ "$INTERVAL" -ge 1 ] || INTERVAL=1
+}
+
+# post <endpoint> [extra form data]; prints the body, returns non-zero on failure
+post() {
+	local err out
+	err=$(mktemp /tmp/hg633-companion.XXXXXX) || return 1
+	out=$(uclient-fetch -q -T 10 -O - --post-data="key=$KEY$2" \
+		"http://$ADDRESS/cgi-bin/luci/hg633api/$1" 2>"$err")
+	local rc=$?
+	if [ $rc -ne 0 ]; then
+		if grep -q '403' "$err"; then
+			REASON='Access denied: check the access key (HG633 System > Administration > OpenWrt Companion)'
+		elif grep -q '404' "$err"; then
+			REASON='The modem has no companion API (HG633 firmware r35 or later is required)'
+		else
+			REASON='The modem did not answer; check the address and the management VLAN'
+		fi
+		rm -f "$err"
+		return 1
+	fi
+	rm -f "$err"
+	printf '%s\n' "$out"
+}
+
+status() {
+	load
+	[ -n "$ADDRESS" ] || { json_error 'Set a valid modem address'; return 0; }
+	[ -n "$KEY" ] || { json_error 'Enter the access key from the modem'; return 0; }
+	post status || json_error "$REASON"
+}
+
+sync_time() {
+	load
+	[ -n "$ADDRESS" ] && [ -n "$KEY" ] || { json_error 'Not configured'; return 1; }
+	local now
+	now=$(date +%s)
+	# Never push an unset clock (before 2024) to the modem.
+	[ "$now" -ge 1704067200 ] || { json_error 'This router clock is not set yet'; return 1; }
+	post time "&epoch=$now" || { json_error "$REASON"; return 1; }
+}
+
+case "$1" in
+	status) status ;;
+	sync) sync_time ;;
+	loop)
+		while :; do
+			load
+			[ "$TIMESYNC" = 1 ] && [ -n "$KEY" ] && sync_time >/dev/null 2>&1
+			sleep $((INTERVAL * 60))
+		done
+		;;
+	*) echo "usage: $0 status|sync|loop" >&2; exit 2 ;;
+esac
