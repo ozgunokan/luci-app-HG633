@@ -7,6 +7,9 @@ msgstr ""
 msgid "The WAN device is a bridge; create the VLAN device manually."
 msgstr ""
 
+msgid "VLAN %d is already set up on this router: interface \"%s\" on %s."
+msgstr ""
+
 msgid "Could not identify the CPU and WAN switch ports (%s). Add the switch VLAN manually."
 msgstr ""
 
@@ -178,13 +181,13 @@ msgstr ""
 msgid "Auto"
 msgstr ""
 
-msgid "Value"
-msgstr ""
-
 msgid "Downstream"
 msgstr ""
 
 msgid "Upstream"
+msgstr ""
+
+msgid "Value"
 msgstr ""
 
 msgid "Open the HG633 settings"

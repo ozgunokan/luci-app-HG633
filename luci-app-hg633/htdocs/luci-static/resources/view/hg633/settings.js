@@ -20,6 +20,13 @@ function plan(vid) {
 	if (/^br-/.test(dev))
 		throw new Error(_('The WAN device is a bridge; create the VLAN device manually.'));
 	var m = dev.match(/^(.+)\.(\d+)$/), sw = null;
+	// Already set up by hand (any interface name) on the device we would create?
+	var target = (m ? m[1] : dev) + '.' + vid, used = null;
+	uci.sections('network', 'interface').forEach(function(s) {
+		if (s.device === target || list(s.ifname).indexOf(target) >= 0) used = s['.name'];
+	});
+	if (used)
+		throw new Error(_('VLAN %d is already set up on this router: interface "%s" on %s.').format(vid, used, target));
 	if (m) {
 		uci.sections('network', 'switch_vlan').forEach(function(s) {
 			if (String(s.vid || s.vlan) === m[2]) sw = s;

@@ -8,6 +8,9 @@ msgstr "\"wan\" adlı WAN arayüzü bulunamadı."
 msgid "The WAN device is a bridge; create the VLAN device manually."
 msgstr "WAN aygıtı bir köprü; VLAN aygıtını elle oluşturun."
 
+msgid "VLAN %d is already set up on this router: interface \"%s\" on %s."
+msgstr "VLAN %d bu yönlendiricide zaten kurulu: %s arayüzü, %s üzerinde."
+
 msgid "Could not identify the CPU and WAN switch ports (%s). Add the switch VLAN manually."
 msgstr "CPU ve WAN switch portları belirlenemedi (%s). Switch VLAN'ını elle ekleyin."
 
@@ -179,14 +182,14 @@ msgstr "SNR hedefi"
 msgid "Auto"
 msgstr "Otomatik"
 
-msgid "Value"
-msgstr "Değer"
-
 msgid "Downstream"
 msgstr "İndirme"
 
 msgid "Upstream"
 msgstr "Yükleme"
+
+msgid "Value"
+msgstr "Değer"
 
 msgid "Open the HG633 settings"
 msgstr "HG633 ayarlarını aç"
