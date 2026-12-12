@@ -44,8 +44,11 @@ Installed-Size: {size}
 Description: {SUMMARY}
  {DETAIL}
 """
+# opkg keeps a changed config and writes the new default next to it as
+# <file>-opkg; the settings are migrated by uci-defaults, so drop it.
+keep = ''.join('[ -f "${IPKG_INSTROOT}%s" ] && rm -f "${IPKG_INSTROOT}%s-opkg"\n' % (c, c) for c in CONFFILES)
 postinst = """#!/bin/sh
-[ -n "$IPKG_INSTROOT" ] && exit 0
+""" + keep + """[ -n "$IPKG_INSTROOT" ] && exit 0
 [ -f /etc/uci-defaults/40_luci-hg633 ] && ( . /etc/uci-defaults/40_luci-hg633 ) && rm -f /etc/uci-defaults/40_luci-hg633
 exit 0
 """
