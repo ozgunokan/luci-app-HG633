@@ -17,17 +17,25 @@ Türkçe arayüz paketle gelir (LuCI dili Türkçe seçiliyse).
 
 ## Install
 
-Download `luci-app-hg633_<version>_all.ipk` from the releases and install it:
+Download the package for your OpenWrt version from the releases, copy it to `/tmp` on the router and install it:
+
+| OpenWrt | Package manager | File |
+|---|---|---|
+| 21.02 – 24.10 | opkg | `luci-app-hg633_<version>_all.ipk` |
+| 25.x | apk | `luci-app-hg633-<version>.apk` |
 
 ```
-opkg install /tmp/luci-app-hg633_*_all.ipk
+opkg install /tmp/luci-app-hg633_*_all.ipk                 # 21.02 – 24.10
+apk add --allow-untrusted /tmp/luci-app-hg633-*.apk         # 25.x
 ```
+
+Both packages are architecture independent and carry the same files. The apk is not signed with an OpenWrt key, hence `--allow-untrusted`. Your settings in `/etc/config/hg633` are kept on upgrade and removal.
 
 Then **Network > HG633 Modem**: enter the modem address (default `192.168.50.1`) and the access key, press **Create management interface** if the VLAN interface does not exist yet, and **Save & Apply**. The status is under **Status > HG633 Modem**.
 
 ## How it talks to the modem
 
-`/usr/sbin/hg633-companion` posts the access key to `http://<modem>/cgi-bin/luci/hg633api/status` and `.../time` (see `docs/COMPANION-API.md` in the port repository). The key is stored in `/etc/config/hg633`; the modem's root password is never used. A procd service (`hg633-companion`) sends the clock.
+`/usr/sbin/hg633-companion` sends the access key as the HTTP Basic auth password (GET) to `http://<modem>/cgi-bin/luci/hg633api/status` and `.../time` (see `docs/COMPANION-API.md` in the port repository). The key is stored in `/etc/config/hg633`; the modem's root password is never used. A procd service (`hg633-companion`) sends the clock.
 
 ## Build
 
@@ -35,8 +43,11 @@ Architecture independent; no compiler needed:
 
 ```
 python3 tools/make-po.py --hg633 ../HG633-OpenWRT-Port   # refresh po/ (optional)
-python3 tools/build-ipk.py                               # dist/luci-app-hg633_<version>_all.ipk
+python3 tools/build-ipk.py                               # dist/luci-app-hg633_<version>_all.ipk (opkg)
+python3 tools/build-apk.py                               # dist/luci-app-hg633-<version>.apk (apk v3)
 ```
+
+`tools/pkgcommon.py` holds the shared file list and metadata. `build-apk.py` writes the apk-tools v3 package format directly (unsigned, deflate), so neither the OpenWrt SDK nor `apk mkpkg` is needed.
 
 `luci-app-hg633/` is also a normal OpenWrt feed package (`luci.mk`) for the SDK.
 
