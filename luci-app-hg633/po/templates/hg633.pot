@@ -100,7 +100,7 @@ msgstr ""
 msgid "Interface \"hg633\" already exists (%s). Edit it under Network > Interfaces."
 msgstr ""
 
-msgid "The PPPoE connection on \"wan\" is not changed."
+msgid "The existing connection on \"wan\" is not changed."
 msgstr ""
 
 msgid "Cancel"

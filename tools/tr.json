@@ -67,7 +67,7 @@
 "Create": "Oluştur",
 "Create management interface": "Yönetim arayüzünü oluştur",
 "Interface \"hg633\" already exists (%s). Edit it under Network > Interfaces.": "\"hg633\" arayüzü zaten var (%s). Ağ > Arayüzler altında düzenleyin.",
-"The PPPoE connection on \"wan\" is not changed.": "\"wan\" üzerindeki PPPoE bağlantısı değişmez.",
+"The existing connection on \"wan\" is not changed.": "\"wan\" üzerindeki mevcut bağlantı değişmez.",
 "Cancel": "İptal",
 "Apply": "Uygula",
 "Set a valid modem address": "Geçerli bir modem adresi girin",

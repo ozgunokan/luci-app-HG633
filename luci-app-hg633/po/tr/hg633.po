@@ -101,8 +101,8 @@ msgstr "Yönetim arayüzünü oluştur"
 msgid "Interface \"hg633\" already exists (%s). Edit it under Network > Interfaces."
 msgstr "\"hg633\" arayüzü zaten var (%s). Ağ > Arayüzler altında düzenleyin."
 
-msgid "The PPPoE connection on \"wan\" is not changed."
-msgstr "\"wan\" üzerindeki PPPoE bağlantısı değişmez."
+msgid "The existing connection on \"wan\" is not changed."
+msgstr "\"wan\" üzerindeki mevcut bağlantı değişmez."
 
 msgid "Cancel"
 msgstr "İptal"
