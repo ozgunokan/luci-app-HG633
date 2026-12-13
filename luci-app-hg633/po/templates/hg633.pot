@@ -1,150 +1,6 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8"
 
-msgid "Auto"
-msgstr ""
-
-msgid "Unavailable"
-msgstr ""
-
-msgid "SNR target applied: %s."
-msgstr ""
-
-msgid "The SNR target was not applied: %s"
-msgstr ""
-
-msgid "The modem is still applying the SNR target. Check the status page later."
-msgstr ""
-
-msgid "No WAN interface named \"wan\" was found."
-msgstr ""
-
-msgid "The WAN device is a bridge; create the VLAN device manually."
-msgstr ""
-
-msgid "VLAN %d is already set up on this router: interface \"%s\" on %s."
-msgstr ""
-
-msgid "Could not identify the CPU and WAN switch ports (%s). Add the switch VLAN manually."
-msgstr ""
-
-msgid "VLAN %d already exists in the switch configuration."
-msgstr ""
-
-msgid "Switch %s: add VLAN %d with ports %s (CPU and WAN tagged)."
-msgstr ""
-
-msgid "Add the 802.1q device %s on %s."
-msgstr ""
-
-msgid "Interface \"hg633\" on %s with static address %s/24, no gateway and no DNS."
-msgstr ""
-
-msgid "DHCP server disabled on this interface; interface added to the \"wan\" firewall zone."
-msgstr ""
-
-msgid "HG633 Modem"
-msgstr ""
-
-msgid "Connects this router to a Huawei HG633 running the HG633 OpenWrt port (r35 or later). In DSL bridge mode the modem has no Internet of its own: this router shows its DSL status and keeps its clock in sync through the management VLAN."
-msgstr ""
-
-msgid "Modem access"
-msgstr ""
-
-msgid "Modem address"
-msgstr ""
-
-msgid "LAN address of the HG633, reachable from this router."
-msgstr ""
-
-msgid "Access key"
-msgstr ""
-
-msgid "On the HG633: System > Administration > OpenWrt Companion > Enable, then copy the key here."
-msgstr ""
-
-msgid "The key is 32 hexadecimal characters."
-msgstr ""
-
-msgid "Keep the modem clock in sync"
-msgstr ""
-
-msgid "Sends this router's clock to the modem unless the modem synchronized it by NTP itself."
-msgstr ""
-
-msgid "Interval (minutes)"
-msgstr ""
-
-msgid "Check for firmware updates"
-msgstr ""
-
-msgid "Once a day this router looks for a newer HG633 firmware on GitHub and shows it on the status page. Nothing is installed without your confirmation (HG633 r36 or later)."
-msgstr ""
-
-msgid "Connection test"
-msgstr ""
-
-msgid "Test"
-msgstr ""
-
-msgid "Connected to the modem (%s)."
-msgstr ""
-
-msgid "No answer from the modem"
-msgstr ""
-
-msgid "DSL training target (SNR)"
-msgstr ""
-
-msgid "Target noise margin the modem trains the DSL line with. A higher value gives a more stable line at a lower speed. Applying it retrains the line at once: the Internet connection is down for one to two minutes."
-msgstr ""
-
-msgid "SNR target"
-msgstr ""
-
-msgid "Saved on the modem: %s"
-msgstr ""
-
-msgid "Apply"
-msgstr ""
-
-msgid "Apply SNR target"
-msgstr ""
-
-msgid "Applying SNR target %s; the DSL line retrains."
-msgstr ""
-
-msgid "Management VLAN setup"
-msgstr ""
-
-msgid "In DSL bridge mode untagged traffic on the modem's LAN4 goes to the DSL line. Enable the management VLAN in the modem's WAN settings, then create the matching VLAN interface here. Changes are applied with rollback: if this router becomes unreachable, they are reverted."
-msgstr ""
-
-msgid "Management VLAN ID"
-msgstr ""
-
-msgid "Must match the modem (default 4000)."
-msgstr ""
-
-msgid "Address of this router"
-msgstr ""
-
-msgid "In the modem's LAN subnet, not used by another device."
-msgstr ""
-
-msgid "Create"
-msgstr ""
-
-msgid "Create management interface"
-msgstr ""
-
-msgid "Interface \"hg633\" already exists (%s). Edit it under Network > Interfaces."
-msgstr ""
-
-msgid "The existing connection on \"wan\" is not changed."
-msgstr ""
-
 msgid "Cancel"
 msgstr ""
 
@@ -199,13 +55,202 @@ msgstr ""
 msgid "Last check: %s"
 msgstr ""
 
+msgid "Auto"
+msgstr ""
+
+msgid "Unavailable"
+msgstr ""
+
+msgid "SNR target applied: %s."
+msgstr ""
+
+msgid "The SNR target was not applied: %s"
+msgstr ""
+
+msgid "The modem is still applying the SNR target. Check the status page later."
+msgstr ""
+
+msgid "No WAN interface named \"wan\" was found."
+msgstr ""
+
+msgid "The WAN device is a bridge; create the VLAN device manually."
+msgstr ""
+
+msgid "VLAN %d is already set up on this router: interface \"%s\" on %s."
+msgstr ""
+
+msgid "Could not identify the CPU and WAN switch ports (%s). Add the switch VLAN manually."
+msgstr ""
+
+msgid "VLAN %d already exists in the switch configuration."
+msgstr ""
+
+msgid "Switch %s: add VLAN %d with ports %s (CPU and WAN tagged)."
+msgstr ""
+
+msgid "Add the 802.1q device %s on %s."
+msgstr ""
+
+msgid "Interface \"hg633\" on %s with static address %s/24, no gateway and no DNS."
+msgstr ""
+
+msgid "DHCP server disabled on this interface; interface added to the \"wan\" firewall zone."
+msgstr ""
+
+msgid "HG633 Modem"
+msgstr ""
+
+msgid "Connects this router to a Huawei HG633 running the HG633 OpenWrt port (r35 or later). In DSL bridge mode the modem has no Internet of its own: this router shows its DSL status and keeps its clock in sync through the management VLAN."
+msgstr ""
+
+msgid "Connection"
+msgstr ""
+
+msgid "Modem"
+msgstr ""
+
+msgid "Management VLAN"
+msgstr ""
+
+msgid "Modem address"
+msgstr ""
+
+msgid "LAN address of the HG633, reachable from this router."
+msgstr ""
+
+msgid "Access key"
+msgstr ""
+
+msgid "On the HG633: System > Administration > OpenWrt Companion > Enable, then copy the key here."
+msgstr ""
+
+msgid "The key is 32 hexadecimal characters."
+msgstr ""
+
+msgid "Connection test"
+msgstr ""
+
+msgid "Test"
+msgstr ""
+
+msgid "Connected to the modem (%s)."
+msgstr ""
+
+msgid "No answer from the modem"
+msgstr ""
+
+msgid "Keep the modem clock in sync"
+msgstr ""
+
+msgid "Sends this router's clock to the modem unless the modem synchronized it by NTP itself."
+msgstr ""
+
+msgid "Interval (minutes)"
+msgstr ""
+
+msgid "Modem clock"
+msgstr ""
+
+msgid "Sync modem clock now"
+msgstr ""
+
+msgid "Modem clock set from this router."
+msgstr ""
+
+msgid "The modem clock is synchronized by NTP."
+msgstr ""
+
+msgid "The modem clock is already correct."
+msgstr ""
+
+msgid "Check for firmware updates"
+msgstr ""
+
+msgid "Once a day this router looks for a newer HG633 firmware on GitHub and shows it on the Modem tab and the status page. Nothing is installed without your confirmation (HG633 r36 or later)."
+msgstr ""
+
+msgid "Firmware updates, SNR target, DSL restart and reboot from this router need HG633 firmware r36 or later on the modem."
+msgstr ""
+
 msgid "Firmware update"
 msgstr ""
 
-msgid "WAN/DSL events"
+msgid "Loading view…"
 msgstr ""
 
-msgid "Kept by the modem across reboots, newest first."
+msgid "SNR target"
+msgstr ""
+
+msgid "Target noise margin the modem trains the DSL line with. A higher value gives a more stable line at a lower speed. Applying it retrains the line at once: the Internet connection is down for one to two minutes."
+msgstr ""
+
+msgid "Saved on the modem: %s"
+msgstr ""
+
+msgid "Apply SNR target"
+msgstr ""
+
+msgid "Applying SNR target %s; the DSL line retrains."
+msgstr ""
+
+msgid "DSL line"
+msgstr ""
+
+msgid "Restart DSL line"
+msgstr ""
+
+msgid "Restart the DSL line"
+msgstr ""
+
+msgid "The modem resynchronizes the DSL line. The Internet connection is down for about a minute."
+msgstr ""
+
+msgid "The DSL line is resynchronizing."
+msgstr ""
+
+msgid "Restart"
+msgstr ""
+
+msgid "Reboot modem"
+msgstr ""
+
+msgid "Reboot the modem"
+msgstr ""
+
+msgid "The modem restarts. The Internet connection is down for about two minutes."
+msgstr ""
+
+msgid "The modem is restarting."
+msgstr ""
+
+msgid "In DSL bridge mode untagged traffic on the modem's LAN4 goes to the DSL line. Enable the management VLAN in the modem's WAN settings, then create the matching VLAN interface here. Changes are applied with rollback: if this router becomes unreachable, they are reverted."
+msgstr ""
+
+msgid "Management VLAN ID"
+msgstr ""
+
+msgid "Must match the modem (default 4000)."
+msgstr ""
+
+msgid "Address of this router"
+msgstr ""
+
+msgid "In the modem's LAN subnet, not used by another device."
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Create management interface"
+msgstr ""
+
+msgid "Interface \"hg633\" already exists (%s). Edit it under Network > Interfaces."
+msgstr ""
+
+msgid "The existing connection on \"wan\" is not changed."
+msgstr ""
+
+msgid "Apply"
 msgstr ""
 
 msgid "d"
@@ -265,9 +310,6 @@ msgstr ""
 msgid "DSL VLAN"
 msgstr ""
 
-msgid "Management VLAN"
-msgstr ""
-
 msgid "On"
 msgstr ""
 
@@ -283,49 +325,22 @@ msgstr ""
 msgid "Value"
 msgstr ""
 
-msgid "Modem clock set from this router."
+msgid "Network > HG633 Modem"
 msgstr ""
 
-msgid "The modem clock is synchronized by NTP."
+msgid "A firmware update is running."
 msgstr ""
 
-msgid "The modem clock is already correct."
+msgid "Install it under"
 msgstr ""
 
-msgid "Sync modem clock now"
+msgid "WAN/DSL events"
 msgstr ""
 
-msgid "Restart the DSL line"
-msgstr ""
-
-msgid "The modem resynchronizes the DSL line. The Internet connection is down for about a minute."
-msgstr ""
-
-msgid "Restart DSL line"
-msgstr ""
-
-msgid "The DSL line is resynchronizing."
-msgstr ""
-
-msgid "Reboot the modem"
-msgstr ""
-
-msgid "The modem restarts. The Internet connection is down for about two minutes."
-msgstr ""
-
-msgid "Reboot modem"
-msgstr ""
-
-msgid "The modem is restarting."
+msgid "Kept by the modem across reboots, newest first."
 msgstr ""
 
 msgid "Open the HG633 settings"
-msgstr ""
-
-msgid "Modem"
-msgstr ""
-
-msgid "Firmware updates, SNR target, DSL restart and reboot from this router need HG633 firmware r36 or later on the modem."
 msgstr ""
 
 msgid "DSL line state"

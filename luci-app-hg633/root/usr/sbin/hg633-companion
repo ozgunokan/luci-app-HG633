@@ -263,7 +263,12 @@ update_run() {
 	job DOWNLOADING '' "$C_RELEASE"
 	rm -rf "$UPD/www"; mkdir -p "$UPD/www"
 	cp "$UPD/channel.json" "$UPD/channel.sig" "$UPD/www/"
-	uclient-fetch -q -T 60 -O "$UPD/www/$C_NAME" "$REL/$C_TAG/$C_NAME" 2>/dev/null || {
+	# Some networks cannot reach github.com; the update channel repository
+	# (raw.githubusercontent.com) mirrors the package next to channel.json.
+	# The source does not matter for trust: size and SHA256 come from the
+	# signed channel and the modem checks them again.
+	uclient-fetch -q -T 60 -O "$UPD/www/$C_NAME" "$REL/$C_TAG/$C_NAME" 2>/dev/null ||
+	uclient-fetch -q -T 60 -O "$UPD/www/$C_NAME" "$RAW/$C_TAG/$C_NAME" 2>/dev/null || {
 		job FAILED 'Could not download the firmware package from GitHub' "$C_RELEASE"; cleanup; return 1
 	}
 	size=$(wc -c < "$UPD/www/$C_NAME")

@@ -4,10 +4,85 @@
 'require uci';
 'require ui';
 'require rpc';
+'require poll';
+'require dom';
 
 var callStatus = rpc.declare({ object: 'luci.hg633', method: 'status' });
+var callSync = rpc.declare({ object: 'luci.hg633', method: 'sync' });
 var callSnrStatus = rpc.declare({ object: 'luci.hg633', method: 'snr_status' });
 var callSnrSet = rpc.declare({ object: 'luci.hg633', method: 'snr_set', params: [ 'target' ] });
+var callReboot = rpc.declare({ object: 'luci.hg633', method: 'reboot' });
+var callDslReset = rpc.declare({ object: 'luci.hg633', method: 'dslreset' });
+var callUpdateStatus = rpc.declare({ object: 'luci.hg633', method: 'update_status' });
+var callUpdateCheck = rpc.declare({ object: 'luci.hg633', method: 'update_check' });
+var callUpdateInstall = rpc.declare({ object: 'luci.hg633', method: 'update_install' });
+
+function notify(r, ok) {
+	ui.addNotification(null, E('p', {}, r && r.error ? _(r.error) : ok), r && r.error ? 'warning' : 'info');
+}
+
+function confirmAction(title, text, label, fn) {
+	ui.showModal(title, [
+		E('p', {}, text),
+		E('div', { 'class': 'right' }, [
+			E('button', { 'class': 'btn', 'click': ui.hideModal }, _('Cancel')), ' ',
+			E('button', { 'class': 'btn cbi-button-negative', 'click': function() { ui.hideModal(); return fn(); } }, label)
+		])
+	]);
+}
+
+function releaseName(r) {
+	var m = String(r || '').match(/-r(\d+)(-|$)/);
+	return m ? 'r' + m[1] : (r || '-');
+}
+
+// Firmware update box; refresh() redraws it from update_status.
+function updateBox(node) {
+	function draw(u) {
+		var c = (u && u.check) || {}, j = (u && u.job) || {}, lines = [], buttons = [];
+		var jobStates = {
+			STARTING: _('Starting the update…'), CHECKING: _('Checking the update channel…'),
+			DOWNLOADING: _('Downloading %s from GitHub…'), SENDING: _('The modem is fetching and verifying %s…'),
+			INSTALLING: _('The modem is installing %s and restarts; this takes a few minutes. Do not unplug it.')
+		};
+		if (u && u.running) {
+			lines.push(E('p', {}, E('em', { 'class': 'spinning' }, jobStates[j.state] ? jobStates[j.state].format(releaseName(j.release)) : j.state)));
+		}
+		else {
+			if (j.state === 'DONE')
+				lines.push(E('p', {}, _('The modem now runs %s.').format(releaseName(j.release))));
+			else if (j.state === 'FAILED')
+				lines.push(E('p', {}, _('Update failed: %s').format(_(j.error || '-'))));
+			if (c.state === 'AVAILABLE') {
+				lines.push(E('p', {}, [E('strong', {}, _('HG633 firmware %s is available').format(releaseName(c.release))),
+					' (' + _('installed: %s').format(releaseName(c.installed)) + ')']));
+				if (c.summary) lines.push(E('p', {}, c.summary));
+				buttons.push(E('button', { 'class': 'btn cbi-button-apply', 'click': function(ev) {
+					ev.preventDefault();
+					confirmAction(_('Install HG633 firmware %s').format(releaseName(c.release)),
+						_('This router downloads the update from GitHub and passes it to the modem, which verifies its signature and installs it. The modem restarts: the Internet connection is down for a few minutes.'),
+						_('Install update'), function() { return callUpdateInstall().then(function(r) { if (r && r.error) notify(r); return refresh(); }); });
+				} }, _('Install update')), ' ');
+			}
+			else if (c.state === 'CURRENT')
+				lines.push(E('p', {}, _('The modem firmware is up to date (%s).').format(releaseName(c.installed))));
+			else if (c.state)
+				lines.push(E('p', {}, _(c.error || c.state)));
+			else
+				lines.push(E('p', {}, _('Not checked yet.')));
+			if (c.notes) buttons.push(E('a', { 'class': 'btn', 'href': c.notes, 'target': '_blank', 'rel': 'noopener' }, _('Release notes')), ' ');
+			buttons.push(E('button', { 'class': 'btn cbi-button-action', 'click': ui.createHandlerFn(null, function(ev) {
+				ev.preventDefault();
+				return callUpdateCheck().then(function(r) { if (r && r.state === 'ERROR') notify(r); return refresh(); });
+			}) }, _('Check now')));
+		}
+		if (c.checked) lines.push(E('p', {}, E('small', {}, _('Last check: %s').format(new Date(c.checked * 1000).toLocaleString()))));
+		dom.content(node, [E('div', {}, lines), E('div', {}, buttons)]);
+	}
+	function refresh() { return callUpdateStatus().then(draw).catch(function() {}); }
+	return refresh;
+}
+
 
 function snrText(v) { return (v === '0' || v === 0) ? _('Auto') : (v != null && v !== '' && v !== 'Unavailable' ? v + ' dB' : _('Unavailable')); }
 
@@ -123,36 +198,27 @@ return view.extend({
 	},
 
 	render: function(data) {
-		var m, s, o, st = data[1], api2 = st && !st.error && +st.api >= 2;
+		var m, s, o, st = data[1], api2 = st && !st.error && +st.api >= 2, dsl = api2 && st.wan && st.wan.uplink === 'dsl';
 
 		m = new form.Map('hg633', _('HG633 Modem'),
 			_('Connects this router to a Huawei HG633 running the HG633 OpenWrt port (r35 or later). In DSL bridge mode the modem has no Internet of its own: this router shows its DSL status and keeps its clock in sync through the management VLAN.'));
 
-		s = m.section(form.NamedSection, 'main', 'hg633', _('Modem access'));
+		s = m.section(form.NamedSection, 'main', 'hg633');
+		s.tab('connection', _('Connection'));
+		s.tab('modem', _('Modem'));
+		s.tab('vlan', _('Management VLAN'));
 
-		o = s.option(form.Value, 'address', _('Modem address'), _('LAN address of the HG633, reachable from this router.'));
+		/* Connection */
+		o = s.taboption('connection', form.Value, 'address', _('Modem address'), _('LAN address of the HG633, reachable from this router.'));
 		o.datatype = 'host';
 		o.placeholder = '192.168.50.1';
 		o.rmempty = false;
 
-		o = s.option(form.Value, 'key', _('Access key'), _('On the HG633: System > Administration > OpenWrt Companion > Enable, then copy the key here.'));
+		o = s.taboption('connection', form.Value, 'key', _('Access key'), _('On the HG633: System > Administration > OpenWrt Companion > Enable, then copy the key here.'));
 		o.password = true;
 		o.validate = function(id, v) { return (v === '' || /^[0-9a-f]{32}$/.test(v)) ? true : _('The key is 32 hexadecimal characters.'); };
 
-		o = s.option(form.Flag, 'timesync', _('Keep the modem clock in sync'), _('Sends this router\'s clock to the modem unless the modem synchronized it by NTP itself.'));
-		o.default = '1';
-		o.rmempty = false;
-
-		o = s.option(form.Value, 'interval', _('Interval (minutes)'));
-		o.datatype = 'range(1,1440)';
-		o.default = '15';
-		o.depends('timesync', '1');
-
-		o = s.option(form.Flag, 'update_check', _('Check for firmware updates'), _('Once a day this router looks for a newer HG633 firmware on GitHub and shows it on the status page. Nothing is installed without your confirmation (HG633 r36 or later).'));
-		o.default = '1';
-		o.rmempty = false;
-
-		o = s.option(form.Button, '_test', _('Connection test'));
+		o = s.taboption('connection', form.Button, '_test', _('Connection test'));
 		o.inputtitle = _('Test');
 		o.inputstyle = 'action';
 		o.onclick = function() {
@@ -161,46 +227,101 @@ return view.extend({
 			});
 		};
 
-		if (api2 && st.wan && st.wan.uplink === 'dsl') {
-			s = m.section(form.NamedSection, 'main', 'hg633', _('DSL training target (SNR)'),
-				_('Target noise margin the modem trains the DSL line with. A higher value gives a more stable line at a lower speed. Applying it retrains the line at once: the Internet connection is down for one to two minutes.'));
+		o = s.taboption('connection', form.Flag, 'timesync', _('Keep the modem clock in sync'), _('Sends this router\'s clock to the modem unless the modem synchronized it by NTP itself.'));
+		o.default = '1';
+		o.rmempty = false;
 
-			o = s.option(form.ListValue, '_snr', _('SNR target'), _('Saved on the modem: %s').format(snrText(st.snr_target)));
-			o.value('0', _('Auto'));
-			for (var i = 1; i <= 45; i++) o.value(String(i), i + ' dB');
-			o.cfgvalue = function() { return String(st.snr_target || '0'); };
-			o.write = o.remove = function() {};
+		o = s.taboption('connection', form.Value, 'interval', _('Interval (minutes)'));
+		o.datatype = 'range(1,1440)';
+		o.default = '15';
+		o.depends('timesync', '1');
 
-			o = s.option(form.Button, '_snr_apply', _('Apply'));
-			o.inputtitle = _('Apply SNR target');
-			o.inputstyle = 'apply';
-			o.onclick = function(ev, section_id) {
-				var t = m.lookupOption('_snr', section_id)[0].formvalue(section_id);
-				return callSnrSet(t).then(function(r) {
-					if (r && r.error)
-						return ui.addNotification(null, E('p', {}, _(r.error)), 'warning');
-					ui.addNotification(null, E('p', {}, _('Applying SNR target %s; the DSL line retrains.').format(snrText(t))), 'info');
-					return followSnr(36);
-				});
+		o = s.taboption('connection', form.Button, '_sync', _('Modem clock'));
+		o.inputtitle = _('Sync modem clock now');
+		o.inputstyle = 'action';
+		o.onclick = function() {
+			return callSync().then(function(r) {
+				notify(r, r && r.set ? _('Modem clock set from this router.') :
+					r && r.reason === 'ntp' ? _('The modem clock is synchronized by NTP.') : _('The modem clock is already correct.'));
+			});
+		};
+
+		o = s.taboption('connection', form.Flag, 'update_check', _('Check for firmware updates'), _('Once a day this router looks for a newer HG633 firmware on GitHub and shows it on the Modem tab and the status page. Nothing is installed without your confirmation (HG633 r36 or later).'));
+		o.default = '1';
+		o.rmempty = false;
+
+		/* Modem */
+		if (!api2) {
+			o = s.taboption('modem', form.DummyValue, '_old', _('Modem'));
+			o.cfgvalue = function() { return (st && st.error) ? _(st.error) : _('Firmware updates, SNR target, DSL restart and reboot from this router need HG633 firmware r36 or later on the modem.'); };
+		}
+		else {
+			o = s.taboption('modem', form.DummyValue, '_fw', _('Firmware update'));
+			o.renderWidget = function() {
+				var node = E('div', {}, E('em', { 'class': 'spinning' }, _('Loading view…')));
+				var refresh = updateBox(node);
+				refresh();
+				poll.add(refresh, 5);
+				return node;
+			};
+
+			if (dsl) {
+				o = s.taboption('modem', form.ListValue, '_snr', _('SNR target'),
+					_('Target noise margin the modem trains the DSL line with. A higher value gives a more stable line at a lower speed. Applying it retrains the line at once: the Internet connection is down for one to two minutes.') +
+					' ' + _('Saved on the modem: %s').format(snrText(st.snr_target)));
+				o.value('0', _('Auto'));
+				for (var i = 1; i <= 45; i++) o.value(String(i), i + ' dB');
+				o.cfgvalue = function() { return String(st.snr_target || '0'); };
+				o.write = o.remove = function() {};
+
+				o = s.taboption('modem', form.Button, '_snr_apply', ' ');
+				o.inputtitle = _('Apply SNR target');
+				o.inputstyle = 'apply';
+				o.onclick = function(ev, section_id) {
+					var t = m.lookupOption('_snr', section_id)[0].formvalue(section_id);
+					return callSnrSet(t).then(function(r) {
+						if (r && r.error)
+							return ui.addNotification(null, E('p', {}, _(r.error)), 'warning');
+						ui.addNotification(null, E('p', {}, _('Applying SNR target %s; the DSL line retrains.').format(snrText(t))), 'info');
+						return followSnr(36);
+					});
+				};
+
+				o = s.taboption('modem', form.Button, '_dslreset', _('DSL line'));
+				o.inputtitle = _('Restart DSL line');
+				o.inputstyle = 'reset';
+				o.onclick = function() {
+					confirmAction(_('Restart the DSL line'), _('The modem resynchronizes the DSL line. The Internet connection is down for about a minute.'),
+						_('Restart DSL line'), function() { return callDslReset().then(function(r) { notify(r, _('The DSL line is resynchronizing.')); }); });
+				};
+			}
+
+			o = s.taboption('modem', form.Button, '_reboot', _('Restart'));
+			o.inputtitle = _('Reboot modem');
+			o.inputstyle = 'negative';
+			o.onclick = function() {
+				confirmAction(_('Reboot the modem'), _('The modem restarts. The Internet connection is down for about two minutes.'),
+					_('Reboot modem'), function() { return callReboot().then(function(r) { notify(r, _('The modem is restarting.')); }); });
 			};
 		}
 
-		s = m.section(form.NamedSection, 'main', 'hg633', _('Management VLAN setup'),
-			_('In DSL bridge mode untagged traffic on the modem\'s LAN4 goes to the DSL line. Enable the management VLAN in the modem\'s WAN settings, then create the matching VLAN interface here. Changes are applied with rollback: if this router becomes unreachable, they are reverted.'));
+		/* Management VLAN */
+		o = s.taboption('vlan', form.DummyValue, '_vlan_descr', ' ');
+		o.cfgvalue = function() { return _('In DSL bridge mode untagged traffic on the modem\'s LAN4 goes to the DSL line. Enable the management VLAN in the modem\'s WAN settings, then create the matching VLAN interface here. Changes are applied with rollback: if this router becomes unreachable, they are reverted.'); };
 
-		o = s.option(form.Value, '_vid', _('Management VLAN ID'), _('Must match the modem (default 4000).'));
+		o = s.taboption('vlan', form.Value, '_vid', _('Management VLAN ID'), _('Must match the modem (default 4000).'));
 		o.datatype = 'range(2,4094)';
 		o.placeholder = '4000';
 		o.cfgvalue = function() { return '4000'; };
 		o.write = o.remove = function() {};
 
-		o = s.option(form.Value, '_ip', _('Address of this router'), _('In the modem\'s LAN subnet, not used by another device.'));
+		o = s.taboption('vlan', form.Value, '_ip', _('Address of this router'), _('In the modem\'s LAN subnet, not used by another device.'));
 		o.datatype = 'ip4addr("nomask")';
 		o.placeholder = '192.168.50.2';
 		o.cfgvalue = function() { return '192.168.50.2'; };
 		o.write = o.remove = function() {};
 
-		o = s.option(form.Button, '_setup', _('Create'));
+		o = s.taboption('vlan', form.Button, '_setup', _('Create'));
 		o.inputtitle = _('Create management interface');
 		o.inputstyle = 'apply';
 		o.onclick = function(ev, section_id) {

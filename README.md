@@ -10,7 +10,7 @@ In DSL bridge mode the HG633 forwards the DSL line to this router and has no Int
 
 With HG633 r36 or later also:
 
-- **firmware updates**: once a day (can be turned off) this router looks for a newer HG633 release in the signed update channel on GitHub and shows it on the status page. **Install update** downloads the package, checks its size and SHA256 against the channel and serves it to the modem only, on port 8633 (a temporary firewall rule and `uhttpd`, removed afterwards). The modem verifies the channel signature, release, kernel, size and SHA256 itself, installs and restarts. Nothing is installed without the button;
+- **firmware updates**: once a day (can be turned off) this router looks for a newer HG633 release in the signed update channel on GitHub and shows it on the Modem tab of Network > HG633 Modem and on the status page. **Install update** downloads the package, checks its size and SHA256 against the channel and serves it to the modem only, on port 8633 (a temporary firewall rule and `uhttpd`, removed afterwards). The modem verifies the channel signature, release, kernel, size and SHA256 itself, installs and restarts. Nothing is installed without the button;
 - the **DSL training target (SNR)**: Auto or 1–45 dB, applied at once (the line retrains);
 - **Restart DSL line** and **Reboot modem**;
 - the modem's **WAN/DSL event log**, which survives reboots.

@@ -2,150 +2,6 @@ msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8"
 "Language: tr\n"
 
-msgid "Auto"
-msgstr "Otomatik"
-
-msgid "Unavailable"
-msgstr "Yok"
-
-msgid "SNR target applied: %s."
-msgstr "SNR hedefi uygulandı: %s."
-
-msgid "The SNR target was not applied: %s"
-msgstr "SNR hedefi uygulanamadı: %s"
-
-msgid "The modem is still applying the SNR target. Check the status page later."
-msgstr "Modem SNR hedefini hâlâ uyguluyor. Durum sayfasına daha sonra bakın."
-
-msgid "No WAN interface named \"wan\" was found."
-msgstr "\"wan\" adlı WAN arayüzü bulunamadı."
-
-msgid "The WAN device is a bridge; create the VLAN device manually."
-msgstr "WAN aygıtı bir köprü; VLAN aygıtını elle oluşturun."
-
-msgid "VLAN %d is already set up on this router: interface \"%s\" on %s."
-msgstr "VLAN %d bu yönlendiricide zaten kurulu: %s arayüzü, %s üzerinde."
-
-msgid "Could not identify the CPU and WAN switch ports (%s). Add the switch VLAN manually."
-msgstr "CPU ve WAN switch portları belirlenemedi (%s). Switch VLAN'ını elle ekleyin."
-
-msgid "VLAN %d already exists in the switch configuration."
-msgstr "VLAN %d switch yapılandırmasında zaten var."
-
-msgid "Switch %s: add VLAN %d with ports %s (CPU and WAN tagged)."
-msgstr "Switch %s: VLAN %d, %s portlarıyla eklenecek (CPU ve WAN etiketli)."
-
-msgid "Add the 802.1q device %s on %s."
-msgstr "802.1q aygıtı %s, %s üzerinde eklenecek."
-
-msgid "Interface \"hg633\" on %s with static address %s/24, no gateway and no DNS."
-msgstr "%s üzerinde \"hg633\" arayüzü: statik adres %s/24, ağ geçidi ve DNS yok."
-
-msgid "DHCP server disabled on this interface; interface added to the \"wan\" firewall zone."
-msgstr "Bu arayüzde DHCP sunucusu kapalı; arayüz \"wan\" güvenlik duvarı bölgesine eklenir."
-
-msgid "HG633 Modem"
-msgstr "HG633 Modem"
-
-msgid "Connects this router to a Huawei HG633 running the HG633 OpenWrt port (r35 or later). In DSL bridge mode the modem has no Internet of its own: this router shows its DSL status and keeps its clock in sync through the management VLAN."
-msgstr "Bu yönlendiriciyi HG633 OpenWrt portu (r35 veya sonrası) çalışan bir Huawei HG633'e bağlar. DSL köprü modunda modemin kendi interneti yoktur: bu yönlendirici yönetim VLAN'ı üzerinden DSL durumunu gösterir ve modemin saatini güncel tutar."
-
-msgid "Modem access"
-msgstr "Modem erişimi"
-
-msgid "Modem address"
-msgstr "Modem adresi"
-
-msgid "LAN address of the HG633, reachable from this router."
-msgstr "HG633'ün bu yönlendiriciden erişilebilen LAN adresi."
-
-msgid "Access key"
-msgstr "Erişim anahtarı"
-
-msgid "On the HG633: System > Administration > OpenWrt Companion > Enable, then copy the key here."
-msgstr "HG633'te: Sistem > Yönetim > OpenWrt Yardımcısı > Etkinleştir, sonra anahtarı buraya kopyalayın."
-
-msgid "The key is 32 hexadecimal characters."
-msgstr "Anahtar 32 onaltılık karakterdir."
-
-msgid "Keep the modem clock in sync"
-msgstr "Modem saatini güncel tut"
-
-msgid "Sends this router's clock to the modem unless the modem synchronized it by NTP itself."
-msgstr "Modem saatini kendisi NTP ile senkronlamadıysa bu yönlendiricinin saatini modeme gönderir."
-
-msgid "Interval (minutes)"
-msgstr "Aralık (dakika)"
-
-msgid "Check for firmware updates"
-msgstr "Yazılım güncellemelerini denetle"
-
-msgid "Once a day this router looks for a newer HG633 firmware on GitHub and shows it on the status page. Nothing is installed without your confirmation (HG633 r36 or later)."
-msgstr "Bu yönlendirici günde bir kez GitHub'da daha yeni bir HG633 yazılımı arar ve durum sayfasında gösterir. Onayınız olmadan hiçbir şey kurulmaz (HG633 r36 veya sonrası)."
-
-msgid "Connection test"
-msgstr "Bağlantı testi"
-
-msgid "Test"
-msgstr "Dene"
-
-msgid "Connected to the modem (%s)."
-msgstr "Modeme bağlanıldı (%s)."
-
-msgid "No answer from the modem"
-msgstr "Modemden yanıt yok"
-
-msgid "DSL training target (SNR)"
-msgstr "DSL eğitim hedefi (SNR)"
-
-msgid "Target noise margin the modem trains the DSL line with. A higher value gives a more stable line at a lower speed. Applying it retrains the line at once: the Internet connection is down for one to two minutes."
-msgstr "Modemin DSL hattını eğitirken hedeflediği gürültü payı. Yüksek değer daha kararlı ama daha yavaş bir hat verir. Uygulandığında hat hemen yeniden eğitilir: İnternet bağlantısı bir iki dakika kesilir."
-
-msgid "SNR target"
-msgstr "SNR hedefi"
-
-msgid "Saved on the modem: %s"
-msgstr "Modemde kayıtlı: %s"
-
-msgid "Apply"
-msgstr "Uygula"
-
-msgid "Apply SNR target"
-msgstr "SNR hedefini uygula"
-
-msgid "Applying SNR target %s; the DSL line retrains."
-msgstr "SNR hedefi %s uygulanıyor; DSL hattı yeniden eğitiliyor."
-
-msgid "Management VLAN setup"
-msgstr "Yönetim VLAN'ı kurulumu"
-
-msgid "In DSL bridge mode untagged traffic on the modem's LAN4 goes to the DSL line. Enable the management VLAN in the modem's WAN settings, then create the matching VLAN interface here. Changes are applied with rollback: if this router becomes unreachable, they are reverted."
-msgstr "DSL köprü modunda modemin LAN4'üne gelen etiketsiz trafik DSL hattına gider. Modemin WAN ayarlarında yönetim VLAN'ını açın, sonra eşleşen VLAN arayüzünü burada oluşturun. Değişiklikler geri alma korumasıyla uygulanır: bu yönlendiriciye erişim kesilirse geri alınır."
-
-msgid "Management VLAN ID"
-msgstr "Yönetim VLAN ID"
-
-msgid "Must match the modem (default 4000)."
-msgstr "Modemdekiyle aynı olmalı (varsayılan 4000)."
-
-msgid "Address of this router"
-msgstr "Bu yönlendiricinin adresi"
-
-msgid "In the modem's LAN subnet, not used by another device."
-msgstr "Modemin LAN alt ağında, başka bir cihazın kullanmadığı bir adres."
-
-msgid "Create"
-msgstr "Oluştur"
-
-msgid "Create management interface"
-msgstr "Yönetim arayüzünü oluştur"
-
-msgid "Interface \"hg633\" already exists (%s). Edit it under Network > Interfaces."
-msgstr "\"hg633\" arayüzü zaten var (%s). Ağ > Arayüzler altında düzenleyin."
-
-msgid "The existing connection on \"wan\" is not changed."
-msgstr "\"wan\" üzerindeki mevcut bağlantı değişmez."
-
 msgid "Cancel"
 msgstr "İptal"
 
@@ -200,14 +56,203 @@ msgstr "Şimdi denetle"
 msgid "Last check: %s"
 msgstr "Son denetim: %s"
 
+msgid "Auto"
+msgstr "Otomatik"
+
+msgid "Unavailable"
+msgstr "Yok"
+
+msgid "SNR target applied: %s."
+msgstr "SNR hedefi uygulandı: %s."
+
+msgid "The SNR target was not applied: %s"
+msgstr "SNR hedefi uygulanamadı: %s"
+
+msgid "The modem is still applying the SNR target. Check the status page later."
+msgstr "Modem SNR hedefini hâlâ uyguluyor. Durum sayfasına daha sonra bakın."
+
+msgid "No WAN interface named \"wan\" was found."
+msgstr "\"wan\" adlı WAN arayüzü bulunamadı."
+
+msgid "The WAN device is a bridge; create the VLAN device manually."
+msgstr "WAN aygıtı bir köprü; VLAN aygıtını elle oluşturun."
+
+msgid "VLAN %d is already set up on this router: interface \"%s\" on %s."
+msgstr "VLAN %d bu yönlendiricide zaten kurulu: %s arayüzü, %s üzerinde."
+
+msgid "Could not identify the CPU and WAN switch ports (%s). Add the switch VLAN manually."
+msgstr "CPU ve WAN switch portları belirlenemedi (%s). Switch VLAN'ını elle ekleyin."
+
+msgid "VLAN %d already exists in the switch configuration."
+msgstr "VLAN %d switch yapılandırmasında zaten var."
+
+msgid "Switch %s: add VLAN %d with ports %s (CPU and WAN tagged)."
+msgstr "Switch %s: VLAN %d, %s portlarıyla eklenecek (CPU ve WAN etiketli)."
+
+msgid "Add the 802.1q device %s on %s."
+msgstr "802.1q aygıtı %s, %s üzerinde eklenecek."
+
+msgid "Interface \"hg633\" on %s with static address %s/24, no gateway and no DNS."
+msgstr "%s üzerinde \"hg633\" arayüzü: statik adres %s/24, ağ geçidi ve DNS yok."
+
+msgid "DHCP server disabled on this interface; interface added to the \"wan\" firewall zone."
+msgstr "Bu arayüzde DHCP sunucusu kapalı; arayüz \"wan\" güvenlik duvarı bölgesine eklenir."
+
+msgid "HG633 Modem"
+msgstr "HG633 Modem"
+
+msgid "Connects this router to a Huawei HG633 running the HG633 OpenWrt port (r35 or later). In DSL bridge mode the modem has no Internet of its own: this router shows its DSL status and keeps its clock in sync through the management VLAN."
+msgstr "Bu yönlendiriciyi HG633 OpenWrt portu (r35 veya sonrası) çalışan bir Huawei HG633'e bağlar. DSL köprü modunda modemin kendi interneti yoktur: bu yönlendirici yönetim VLAN'ı üzerinden DSL durumunu gösterir ve modemin saatini güncel tutar."
+
+msgid "Connection"
+msgstr "Bağlantı"
+
+msgid "Modem"
+msgstr "Modem"
+
+msgid "Management VLAN"
+msgstr "Yönetim VLAN'ı"
+
+msgid "Modem address"
+msgstr "Modem adresi"
+
+msgid "LAN address of the HG633, reachable from this router."
+msgstr "HG633'ün bu yönlendiriciden erişilebilen LAN adresi."
+
+msgid "Access key"
+msgstr "Erişim anahtarı"
+
+msgid "On the HG633: System > Administration > OpenWrt Companion > Enable, then copy the key here."
+msgstr "HG633'te: Sistem > Yönetim > OpenWrt Yardımcısı > Etkinleştir, sonra anahtarı buraya kopyalayın."
+
+msgid "The key is 32 hexadecimal characters."
+msgstr "Anahtar 32 onaltılık karakterdir."
+
+msgid "Connection test"
+msgstr "Bağlantı testi"
+
+msgid "Test"
+msgstr "Dene"
+
+msgid "Connected to the modem (%s)."
+msgstr "Modeme bağlanıldı (%s)."
+
+msgid "No answer from the modem"
+msgstr "Modemden yanıt yok"
+
+msgid "Keep the modem clock in sync"
+msgstr "Modem saatini güncel tut"
+
+msgid "Sends this router's clock to the modem unless the modem synchronized it by NTP itself."
+msgstr "Modem saatini kendisi NTP ile senkronlamadıysa bu yönlendiricinin saatini modeme gönderir."
+
+msgid "Interval (minutes)"
+msgstr "Aralık (dakika)"
+
+msgid "Modem clock"
+msgstr "Modem saati"
+
+msgid "Sync modem clock now"
+msgstr "Modem saatini şimdi eşitle"
+
+msgid "Modem clock set from this router."
+msgstr "Modem saati bu yönlendiriciden ayarlandı."
+
+msgid "The modem clock is synchronized by NTP."
+msgstr "Modem saati NTP ile senkron."
+
+msgid "The modem clock is already correct."
+msgstr "Modem saati zaten doğru."
+
+msgid "Check for firmware updates"
+msgstr "Yazılım güncellemelerini denetle"
+
+msgid "Once a day this router looks for a newer HG633 firmware on GitHub and shows it on the Modem tab and the status page. Nothing is installed without your confirmation (HG633 r36 or later)."
+msgstr "Bu yönlendirici günde bir kez GitHub'da daha yeni bir HG633 yazılımı arar ve Modem sekmesinde ve durum sayfasında gösterir. Onayınız olmadan hiçbir şey kurulmaz (HG633 r36 veya sonrası)."
+
+msgid "Firmware updates, SNR target, DSL restart and reboot from this router need HG633 firmware r36 or later on the modem."
+msgstr "Bu yönlendiriciden yazılım güncellemesi, SNR hedefi, DSL yeniden başlatma ve modem yeniden başlatma için modemde HG633 r36 veya sonrası gerekir."
+
 msgid "Firmware update"
 msgstr "Yazılım güncellemesi"
 
-msgid "WAN/DSL events"
-msgstr "WAN/DSL olayları"
+msgid "Loading view…"
+msgstr "Yükleniyor…"
 
-msgid "Kept by the modem across reboots, newest first."
-msgstr "Modem yeniden başlatmalarda da saklar; en yenisi üstte."
+msgid "SNR target"
+msgstr "SNR hedefi"
+
+msgid "Target noise margin the modem trains the DSL line with. A higher value gives a more stable line at a lower speed. Applying it retrains the line at once: the Internet connection is down for one to two minutes."
+msgstr "Modemin DSL hattını eğitirken hedeflediği gürültü payı. Yüksek değer daha kararlı ama daha yavaş bir hat verir. Uygulandığında hat hemen yeniden eğitilir: İnternet bağlantısı bir iki dakika kesilir."
+
+msgid "Saved on the modem: %s"
+msgstr "Modemde kayıtlı: %s"
+
+msgid "Apply SNR target"
+msgstr "SNR hedefini uygula"
+
+msgid "Applying SNR target %s; the DSL line retrains."
+msgstr "SNR hedefi %s uygulanıyor; DSL hattı yeniden eğitiliyor."
+
+msgid "DSL line"
+msgstr "DSL hattı"
+
+msgid "Restart DSL line"
+msgstr "DSL hattını yeniden başlat"
+
+msgid "Restart the DSL line"
+msgstr "DSL hattını yeniden başlat"
+
+msgid "The modem resynchronizes the DSL line. The Internet connection is down for about a minute."
+msgstr "Modem DSL hattını yeniden senkronlar. İnternet bağlantısı yaklaşık bir dakika kesilir."
+
+msgid "The DSL line is resynchronizing."
+msgstr "DSL hattı yeniden senkronlanıyor."
+
+msgid "Restart"
+msgstr "Yeniden başlat"
+
+msgid "Reboot modem"
+msgstr "Modemi yeniden başlat"
+
+msgid "Reboot the modem"
+msgstr "Modemi yeniden başlat"
+
+msgid "The modem restarts. The Internet connection is down for about two minutes."
+msgstr "Modem yeniden başlar. İnternet bağlantısı yaklaşık iki dakika kesilir."
+
+msgid "The modem is restarting."
+msgstr "Modem yeniden başlıyor."
+
+msgid "In DSL bridge mode untagged traffic on the modem's LAN4 goes to the DSL line. Enable the management VLAN in the modem's WAN settings, then create the matching VLAN interface here. Changes are applied with rollback: if this router becomes unreachable, they are reverted."
+msgstr "DSL köprü modunda modemin LAN4'üne gelen etiketsiz trafik DSL hattına gider. Modemin WAN ayarlarında yönetim VLAN'ını açın, sonra eşleşen VLAN arayüzünü burada oluşturun. Değişiklikler geri alma korumasıyla uygulanır: bu yönlendiriciye erişim kesilirse geri alınır."
+
+msgid "Management VLAN ID"
+msgstr "Yönetim VLAN ID"
+
+msgid "Must match the modem (default 4000)."
+msgstr "Modemdekiyle aynı olmalı (varsayılan 4000)."
+
+msgid "Address of this router"
+msgstr "Bu yönlendiricinin adresi"
+
+msgid "In the modem's LAN subnet, not used by another device."
+msgstr "Modemin LAN alt ağında, başka bir cihazın kullanmadığı bir adres."
+
+msgid "Create"
+msgstr "Oluştur"
+
+msgid "Create management interface"
+msgstr "Yönetim arayüzünü oluştur"
+
+msgid "Interface \"hg633\" already exists (%s). Edit it under Network > Interfaces."
+msgstr "\"hg633\" arayüzü zaten var (%s). Ağ > Arayüzler altında düzenleyin."
+
+msgid "The existing connection on \"wan\" is not changed."
+msgstr "\"wan\" üzerindeki mevcut bağlantı değişmez."
+
+msgid "Apply"
+msgstr "Uygula"
 
 msgid "d"
 msgstr "g"
@@ -266,9 +311,6 @@ msgstr "DSL köprüsü"
 msgid "DSL VLAN"
 msgstr "DSL VLAN"
 
-msgid "Management VLAN"
-msgstr "Yönetim VLAN'ı"
-
 msgid "On"
 msgstr "Açık"
 
@@ -284,50 +326,23 @@ msgstr "Yükleme"
 msgid "Value"
 msgstr "Değer"
 
-msgid "Modem clock set from this router."
-msgstr "Modem saati bu yönlendiriciden ayarlandı."
+msgid "Network > HG633 Modem"
+msgstr "Ağ > HG633 Modem"
 
-msgid "The modem clock is synchronized by NTP."
-msgstr "Modem saati NTP ile senkron."
+msgid "A firmware update is running."
+msgstr "Bir yazılım güncellemesi sürüyor."
 
-msgid "The modem clock is already correct."
-msgstr "Modem saati zaten doğru."
+msgid "Install it under"
+msgstr "Kurmak için:"
 
-msgid "Sync modem clock now"
-msgstr "Modem saatini şimdi eşitle"
+msgid "WAN/DSL events"
+msgstr "WAN/DSL olayları"
 
-msgid "Restart the DSL line"
-msgstr "DSL hattını yeniden başlat"
-
-msgid "The modem resynchronizes the DSL line. The Internet connection is down for about a minute."
-msgstr "Modem DSL hattını yeniden senkronlar. İnternet bağlantısı yaklaşık bir dakika kesilir."
-
-msgid "Restart DSL line"
-msgstr "DSL hattını yeniden başlat"
-
-msgid "The DSL line is resynchronizing."
-msgstr "DSL hattı yeniden senkronlanıyor."
-
-msgid "Reboot the modem"
-msgstr "Modemi yeniden başlat"
-
-msgid "The modem restarts. The Internet connection is down for about two minutes."
-msgstr "Modem yeniden başlar. İnternet bağlantısı yaklaşık iki dakika kesilir."
-
-msgid "Reboot modem"
-msgstr "Modemi yeniden başlat"
-
-msgid "The modem is restarting."
-msgstr "Modem yeniden başlıyor."
+msgid "Kept by the modem across reboots, newest first."
+msgstr "Modem yeniden başlatmalarda da saklar; en yenisi üstte."
 
 msgid "Open the HG633 settings"
 msgstr "HG633 ayarlarını aç"
-
-msgid "Modem"
-msgstr "Modem"
-
-msgid "Firmware updates, SNR target, DSL restart and reboot from this router need HG633 firmware r36 or later on the modem."
-msgstr "Bu yönlendiriciden yazılım güncellemesi, SNR hedefi, DSL yeniden başlatma ve modem yeniden başlatma için modemde HG633 r36 veya sonrası gerekir."
 
 msgid "DSL line state"
 msgstr "DSL hat durumu"

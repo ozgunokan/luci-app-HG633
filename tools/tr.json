@@ -163,5 +163,13 @@
 "SNR change: DSL sync timeout": "SNR değişikliği: DSL senkronu zaman aşımına uğradı",
 "Stop the field test before changing SNR": "SNR'yi değiştirmeden önce saha testini durdurun",
 "The companion must use IPv4": "Yardımcı yönlendirici IPv4 kullanmalı",
-"This needs HG633 firmware r36 or later on the modem": "Bunun için modemde HG633 r36 veya sonrası gerekir"
+"This needs HG633 firmware r36 or later on the modem": "Bunun için modemde HG633 r36 veya sonrası gerekir",
+"Connection": "Bağlantı",
+"Modem clock": "Modem saati",
+"Once a day this router looks for a newer HG633 firmware on GitHub and shows it on the Modem tab and the status page. Nothing is installed without your confirmation (HG633 r36 or later).": "Bu yönlendirici günde bir kez GitHub'da daha yeni bir HG633 yazılımı arar ve Modem sekmesinde ve durum sayfasında gösterir. Onayınız olmadan hiçbir şey kurulmaz (HG633 r36 veya sonrası).",
+"Loading view…": "Yükleniyor…",
+"DSL line": "DSL hattı",
+"Network > HG633 Modem": "Ağ > HG633 Modem",
+"A firmware update is running.": "Bir yazılım güncellemesi sürüyor.",
+"Install it under": "Kurmak için:"
 }
