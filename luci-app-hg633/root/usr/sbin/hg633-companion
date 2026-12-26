@@ -275,6 +275,9 @@ update_run() {
 	[ "$size" = "$C_BYTES" ] && [ "$(sha256sum "$UPD/www/$C_NAME" | cut -d' ' -f1)" = "$C_SHA" ] || {
 		job FAILED 'The downloaded package does not match the channel' "$C_RELEASE"; cleanup; return 1
 	}
+	# rpcd runs this with umask 077 and uhttpd answers 403 for files that are
+	# not world-readable, so an install started from the page needs this.
+	chmod 755 "$UPD/www" && chmod 644 "$UPD/www"/*
 	job SENDING '' "$C_RELEASE"
 	firewall_rule add
 	uhttpd -f -p "0.0.0.0:$PORT" -h "$UPD/www" >/dev/null 2>&1 &
